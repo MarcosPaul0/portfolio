@@ -1,6 +1,7 @@
 # Single-page Portfolio verification
 
 verified_sha: 339a2b8056422c9c2bfdf66d14aa72c723ded965
+fix_pass_sha: 860e15bd4c5f49e4381ca4f66097bbbf53d58033
 **Verdict**: PASS
 **Proofs**: `proofs.md` at 339a2b8
 **Verifier**: independent sub-agent (author != verifier)
