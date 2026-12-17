@@ -36,6 +36,7 @@
     --text-xl--line-height: normal;
     --text-subhead: 1.375rem;
     --text-statement: 1.625rem;
+    --text-address: min(1.625rem, 6vw); /* the e-mail stays on one line from 320px up */
     --text-title: 2.125rem;
     --text-feature: 2.25rem;
     --text-title-wide: 2.75rem;

@@ -45,7 +45,7 @@ export function CopyEmail({ link }: { link: ContactLink }) {
     <div className="flex flex-wrap items-center justify-between gap-4 rounded-sheet border bg-card p-6">
       <div className="min-w-0">
         <p className="mb-1.5 font-mono text-xs text-muted-foreground">E-mail</p>
-        <p className="text-statement font-medium tracking-near wrap-anywhere">
+        <p className="text-address font-medium tracking-near wrap-anywhere">
           <ExternalLink href={link.href} className="transition-control hover:text-primary">
             <span ref={addressRef}>{link.label}</span>
           </ExternalLink>
