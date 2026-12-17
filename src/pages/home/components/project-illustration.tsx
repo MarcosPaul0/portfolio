@@ -58,7 +58,7 @@ function Board() {
 function Ranking() {
   const bars = ['pct-w-92', 'pct-w-81', 'pct-w-74', 'pct-w-63', 'pct-w-55', 'pct-w-47']
   return (
-    <div className="rank-list flex flex-1 flex-col justify-center gap-2.25 px-4.5 py-3.5">
+    <div className="rank-list flex flex-1 flex-col justify-center-safe gap-2.25 px-4.5 py-3.5">
       {bars.map((width, index) => (
         <div key={width} className="grid grid-cols-(--cols-ranking) items-center gap-3">
           <span className="rank-number font-mono text-micro text-muted-foreground" />
