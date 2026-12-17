@@ -1,6 +1,9 @@
 import { useEffect, useState, type RefObject } from 'react'
 
-/** True from the first time the element is 50px inside the window; it never goes back. */
+/**
+ * True from the first time half of the element has scrolled above the bottom 15% of the
+ * window, so its entrance is seen and not spent at the edge. It never goes back.
+ */
 export function useInView(ref: RefObject<Element | null>): boolean {
   const [inView, setInView] = useState(false)
 
@@ -12,7 +15,7 @@ export function useInView(ref: RefObject<Element | null>): boolean {
         setInView(true)
         observer.disconnect()
       },
-      { rootMargin: '-50px' },
+      { rootMargin: '0px 0px -15% 0px', threshold: 0.5 },
     )
     observer.observe(ref.current)
     return () => observer.disconnect()

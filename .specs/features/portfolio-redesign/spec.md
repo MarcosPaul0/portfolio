@@ -55,6 +55,7 @@ None - toda decisão em aberto foi respondida em `## Answers`.
 - Q4 O que fazer com o rascunho portfolio-storytelling: "Incluir tudo agora" - criteria REPO-02, REPO-03, DOC-02, PROJ-05, PROJ-07
 - Q5 Botão "Reproduzir prévia" no lugar do selo em telas de toque: "Sim, botão no toque (Recommended)" - criteria MEDIA-06
 - Q6 Pedido depois da entrega (2026-12-17): "na sessão de o que estou estudando aplique o efeito de `https://magicui.design/docs/components/blur-fade` com um delay maior para aparecer o último em relação ao primeiro" - criteria STUDY-05
+- Q7 Ajuste do efeito (2026-12-17): "os cards só devem ser exibidos com o efeito quando aparecerem em tela pelo scroll" - criteria STUDY-05
 
 ## Superseded requirements
 
@@ -95,7 +96,7 @@ Os testes destes requisitos de `single-page-portfolio` mudam junto com eles. Os 
 9. **STUDY-04** The seção `estudos` SHALL numerar os quatro tópicos de "01" a "04", com as descrições do design.
 10. **STACK-02** The seção `stack` SHALL mostrar cada categoria como título de nível 3, seguida da lista dos seus itens.
 11. **FOOT-02** The footer SHALL mostrar o link "Voltar ao topo ↑" para `#inicio`.
-12. **STUDY-05** WHEN um card de `estudos` entra na tela THEN ele SHALL aparecer uma única vez com o efeito Blur Fade, cada card depois do anterior, e WHILE o visitante prefere movimento reduzido os cards SHALL estar sempre visíveis.
+12. **STUDY-05** WHEN a rolagem leva metade de um card de `estudos` acima dos 15% inferiores da janela THEN ele SHALL aparecer uma única vez com o efeito Blur Fade, cada card depois do anterior, e WHILE o visitante prefere movimento reduzido os cards SHALL estar sempre visíveis.
 
 **Independent Test**: abrir `/` em 1280px e em 375px e comparar com as capturas.
 
