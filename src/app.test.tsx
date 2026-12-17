@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest'
 
 import { ExternalLink } from '@/components/external-link'
 import { getProfile, getStackGroups, getStudyTopics } from '@/services/profile'
+import { phonePattern } from '@/test/private-data'
 import { renderApp } from '@/test/render-app'
 
 describe('home page', () => {
@@ -100,13 +101,19 @@ describe('contact', () => {
     expect(within(contact).getAllByRole('link')).toHaveLength(3)
   })
 
-  it('CONTACT-02 the page never contains the phone number from Profile.pdf', () => {
+  it('CONTACT-02 the page never contains the phone number from Profile.pdf (nor any phone)', () => {
     const { container } = renderApp('/')
-    const phone = /3\D*5\D*9\D*9\D*7\D*7\D*1\D*3\D*3\D*7\D*5/
     const hrefs = [...container.querySelectorAll('a')].map((a) => a.getAttribute('href') ?? '')
 
-    expect(container.textContent).not.toMatch(phone)
-    expect(hrefs.filter((href) => phone.test(href))).toEqual([])
+    expect(container.textContent).not.toMatch(phonePattern)
+    expect(hrefs.filter((href) => phonePattern.test(href) || href.startsWith('tel:'))).toEqual([])
+  })
+
+  it('CONTACT-02 the phone guard recognizes plain and formatted numbers', () => {
+    for (const sample of ['35999999999', '(35) 99999-9999', '+55 35 3333-3333']) {
+      expect(sample, sample).toMatch(phonePattern)
+    }
+    expect('Sistemas de Informação (2020 – 2025)').not.toMatch(phonePattern)
   })
 
   it('CONTACT-03 the contact section links the e-mail with a mailto link', () => {

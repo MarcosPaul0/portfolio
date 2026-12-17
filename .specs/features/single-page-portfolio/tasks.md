@@ -38,5 +38,5 @@ Proof: walk (pictures kept in captures/page-1280.running.png and captures/page-3
 ## Handoff
 
 **Settled mid-build:** none
-**Dispatched:** none
+**Dispatched:** Verifier at HEAD 339a2b8 (no capture binds, so no screens sub-agent)
 **Walked:** 2026-12-16, `npm run build` + `vite preview` at http://localhost:4173/, chrome-headless-shell screenshots at 1280px and 375px wide (no sign-in, static data). P1 hero: name, headline, location, GitHub photo with emerald ring and LinkedIn/GitHub buttons in the first screen at both widths. P1 experience/projects: HVEX timeline with 4 achievements and UNIFEI degree; UniDash full-width card with "Destaque" badge, then BriefMe, Fórmula Mágica B3, Autoria Store with "Código" links. P2: study topics grid, stack grouped by category, contact cards (LinkedIn, GitHub, e-mail), footer "© 2026 Marcos Paulo". At 375px the header shows the menu toggle instead of the items and nothing overflows sideways; at 1280px the six anchor items show. C1 holds.

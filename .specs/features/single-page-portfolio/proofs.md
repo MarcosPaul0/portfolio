@@ -1,13 +1,13 @@
 # single-page-portfolio proofs
 
-**HEAD**: fef07a5
+**HEAD**: 339a2b8
 **Tree**: clean
 **Shell**: /usr/bin/bash -o pipefail
-**Result**: 37 pass, 1 fail
+**Result**: 38 pass, 0 fail
 
 | Check | Proof | Result |
 | --- | --- | --- |
-| C1 | `browser walk of npm run dev at both widths, logged under Walked` | **no picture** |
+| C1 | `walk (pictures kept in captures/page-1280.running.png and captures/page-375.running.png)` | pass (Walked) |
 | PAGE-01 | `run all` | pass |
 | PAGE-02 | `run all` | pass |
 | PAGE-03 | `run all` | pass |
@@ -52,16 +52,16 @@
 
 ```
  ✓ src/app.test.tsx > study and stack > STACK-01 the stack section groups technologies under each category name 18ms
- ✓ src/app.test.tsx > page structure and navigation > PAGE-01 renders the sections in order: inicio, sobre, experiencia, projetos, estudos, stack, contato 12ms
- ✓ src/app.test.tsx > page structure and navigation > PAGE-02 each header menu item points at the section with that id 15ms
+ ✓ src/app.test.tsx > page structure and navigation > PAGE-01 renders the sections in order: inicio, sobre, experiencia, projetos, estudos, stack, contato 19ms
+ ✓ src/app.test.tsx > page structure and navigation > PAGE-02 each header menu item points at the section with that id 21ms
  ✓ src/app.test.tsx > page structure and navigation > PAGE-02 arriving with a hash scrolls that section into view 16ms
- ✓ src/app.test.tsx > page structure and navigation > PAGE-03 the /projects redirect lands scrolled on the projetos section 13ms
- ✓ src/app.test.tsx > page structure and navigation > NAV-01 below 640px the items hide behind "Abrir menu"; opening shows them and using one closes it 54ms
+ ✓ src/app.test.tsx > page structure and navigation > PAGE-03 the /projects redirect lands scrolled on the projetos section 22ms
+ ✓ src/app.test.tsx > page structure and navigation > NAV-01 below 640px the items hide behind "Abrir menu"; opening shows them and using one closes it 67ms
 
  Test Files  7 passed (7)
       Tests  47 passed (47)
-   Start at  22:15:42
-   Duration  2.10s (environment 69%, setup 11%, tests 10%, import 8%, transform 2%)
+   Start at  22:16:00
+   Duration  2.01s (environment 68%, setup 11%, tests 11%, import 8%, transform 1%)
 
 (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
   - `__dirname` (vite.config.ts:11:25). Use `import.meta.dirname` instead

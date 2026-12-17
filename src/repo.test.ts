@@ -3,6 +3,8 @@ import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 
+import { phonePattern } from '@/test/private-data'
+
 const root = path.resolve(__dirname, '..')
 const read = (file: string) => readFileSync(path.join(root, file), 'utf8')
 
@@ -32,7 +34,7 @@ describe('linkedin copy', () => {
     for (const fact of ['HVEX', '.NET', 'Node.js', 'React', 'Universidade Federal de Itajubá']) {
       expect(about, fact).toContain(fact)
     }
-    expect(doc).not.toMatch(/3\D*5\D*9\D*9\D*7\D*7\D*1\D*3\D*3\D*7\D*5/)
+    expect(doc).not.toMatch(phonePattern)
   })
 })
 
