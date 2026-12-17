@@ -1,20 +1,20 @@
 # portfolio-redesign proofs
 
-**HEAD**: 5e71373
+**HEAD**: 3d1680a
 **Tree**: clean
 **Shell**: /usr/bin/bash -o pipefail
 **Result**: 44 pass, 10 fail
 
 | Check | Proof | Result |
 | --- | --- | --- |
-| C1 | `browser captures/redesign-1280.running.png` | **not judged** (screens.md) |
-| C2 | `browser captures/redesign-375.running.png` | **not judged** (screens.md) |
-| C3 | `browser captures/menu-375.running.png` | **not judged** (screens.md) |
-| C4 | `browser captures/projects-briefme-1280.running.png` | **not judged** (screens.md) |
-| C5 | `browser captures/projects-formula-1280.running.png` | **not judged** (screens.md) |
-| C6 | `browser captures/contact-success-1280.running.png` | **not judged** (screens.md) |
-| C7 | `browser captures/contact-loading-1280.running.png` | **not judged** (screens.md) |
-| C8 | `browser captures/contact-error-1280.running.png` | **not judged** (screens.md) |
+| C1 | `browser captures/redesign-1280.running.png` | **diverges** (screens.md) |
+| C2 | `browser captures/redesign-375.running.png` | **diverges** (screens.md) |
+| C3 | `browser captures/menu-375.running.png` | **diverges** (screens.md) |
+| C4 | `browser captures/projects-briefme-1280.running.png` | **diverges** (screens.md) |
+| C5 | `browser captures/projects-formula-1280.running.png` | **diverges** (screens.md) |
+| C6 | `browser captures/contact-success-1280.running.png` | **diverges** (screens.md) |
+| C7 | `browser captures/contact-loading-1280.running.png` | **diverges** (screens.md) |
+| C8 | `browser captures/contact-error-1280.running.png` | **diverges** (screens.md) |
 | VIS-01 | `check C1` | **C1 not green** |
 | VIS-02 | `check C2` | **C2 not green** |
 | VIS-03 | `run all` | pass |
@@ -67,15 +67,15 @@
 `Run all` - exit 0
 
 ```
- ✓ src/app.test.tsx > page structure and navigation > NAV-07 marks the link of the section on the reading line, and only that one 35ms
- ✓ src/app.test.tsx > page structure and navigation > NAV-08 the reading line scales from 0 to 1 with the scroll 31ms
+ ✓ src/app.test.tsx > page structure and navigation > NAV-07 marks the link of the section on the reading line, and only that one 33ms
+ ✓ src/app.test.tsx > page structure and navigation > NAV-08 the reading line scales from 0 to 1 with the scroll 24ms
 
  Test Files  9 passed (9)
       Tests  92 passed (92)
-   Start at  10:19:34
-   Duration  3.87s (environment 51%, tests 22%, import 14%, setup 9%, transform 3%)
+   Start at  10:21:31
+   Duration  4.22s (environment 52%, tests 22%, import 14%, setup 9%, transform 2%)
 
-Environment  jsdom was created 9 times · 9.05s total, 51% of tracked time
+Environment  jsdom was created 9 times · 9.88s total, 52% of tracked time
              create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
              learn more: https://vitest.dev/guide/improving-performance#test-environments
 

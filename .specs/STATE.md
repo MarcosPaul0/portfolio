@@ -33,4 +33,11 @@
 
 ## Handoff
 
-Feature `single-page-portfolio` done 2026-12-16 on branch `feat/single-page-portfolio`: 10 slices committed, check_proofs 38/38, Verifier PASS, validate_verification exit 0. Not pushed (no remote). The phone number is in local git history (commits before 860e15b) - rewrite before any push if the user agrees.
+- **Feature**: `.specs/features/portfolio-redesign`
+- **Phase / Slice**: Execute, after S7 - verification
+- **Completed**: S1 to S7; every requirement test and the build pass at 3d1680a
+- **In-progress**: none
+- **Next step**: ask the user to accept the `differs` rows of `screens.md`, quote the answer in the Finding cells, then rerun `check_proofs.py` and `validate_verification.py`
+- **Blockers**: that answer; an independent Verifier runs only if the user asks for a sub-agent
+- **Uncommitted files**: none
+- **Branch**: `feat/single-page-portfolio`, not pushed (no remote). The phone number is in local git history (commits before 860e15b) - rewrite before any push if the user agrees.
