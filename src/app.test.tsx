@@ -291,6 +291,19 @@ describe('study and stack', () => {
     ])
   })
 
+  it('STUDY-05 each topic card is revealed once, when it enters the screen', () => {
+    renderApp('/')
+    const cards = within(document.getElementById('estudos')!).getAllByRole('listitem')
+    const revealed = () => cards.map((card) => card.hasAttribute('data-in-view'))
+
+    expect(revealed()).toEqual([false, false, false, false])
+    act(() => intersect(cards[0], true))
+    expect(revealed()).toEqual([true, false, false, false])
+    act(() => intersect(cards[0], false))
+    act(() => cards.slice(1).forEach((card) => intersect(card, true)))
+    expect(revealed()).toEqual([true, true, true, true])
+  })
+
   it('STACK-02 the stack section shows each category as h3 followed by its items', () => {
     renderApp('/')
     const section = document.getElementById('stack')!

@@ -14,6 +14,7 @@
 - [x] **S5** Video previews with mocks - MEDIA-01..07
 - [x] **S6** Contact with the copy button; whole page held to the captures - CONTACT-04..07, VIS-01, VIS-02
 - [x] **S7** README, LICENSE and GitHub guide - REPO-02, REPO-03, DOC-02
+- [x] **S8** Blur fade on the study cards, asked after the delivery - STUDY-05
 
 ## Checks
 

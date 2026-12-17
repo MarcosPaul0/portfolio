@@ -15,6 +15,7 @@
 ### AD-003
 - **Decision**: Motion uses only the four duration and three easing tokens in `src/index.css`, through CSS and the View Transitions API. Every animation answers an action or shows a state; no animation library, no scroll reveal.
 - **Reason**: The user's motion system (`portfolio-redesign/source/Microinteracoes.dc.html`) binds all components.
+- **Exception**: the study cards fade in on scroll (`blur-fade`), asked by the user on 2026-12-17 (portfolio-redesign Q6). It is CSS plus `useInView`, with no animation library.
 - **Trade-off**: Complex choreography would need a new decision.
 - **Scope**: every component
 - **Date**: 2026-12-17
@@ -34,8 +35,8 @@
 ## Handoff
 
 - **Feature**: `.specs/features/portfolio-redesign`
-- **Phase / Slice**: Execute, after S7 - verification
-- **Completed**: S1 to S7; every requirement test and the build pass at 3d1680a
+- **Phase / Slice**: Execute, after S8 - verification
+- **Completed**: S1 to S8; every requirement test and the build pass
 - **In-progress**: none
 - **Next step**: ask the user to accept the `differs` rows of `screens.md`, quote the answer in the Finding cells, then rerun `check_proofs.py` and `validate_verification.py`
 - **Blockers**: that answer; an independent Verifier runs only if the user asks for a sub-agent
