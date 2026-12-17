@@ -17,3 +17,23 @@ export type ContactLink = {
   label: string
   href: string
 }
+
+export type Experience = {
+  company: string
+  role: string
+  location: string
+  /** YYYY-MM */
+  start: string
+  /** YYYY-MM; absent while it is the current job */
+  end?: string
+  summary: string
+  /** 1 to 4 items */
+  achievements: string[]
+}
+
+export type Education = {
+  course: string
+  institution: string
+  startYear: number
+  endYear: number
+}

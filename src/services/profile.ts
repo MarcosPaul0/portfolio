@@ -1,4 +1,9 @@
-import type { ContactLink, Profile } from '@/types/profile'
+import type {
+  ContactLink,
+  Education,
+  Experience,
+  Profile,
+} from '@/types/profile'
 
 const profile: Profile = {
   name: 'Marcos Paulo',
@@ -37,4 +42,42 @@ const contactLinks: ContactLink[] = [
 
 export function getContactLinks(): ContactLink[] {
   return contactLinks
+}
+
+const experiences: Experience[] = [
+  {
+    company: 'HVEX',
+    role: 'Analista Desenvolvedor Pleno',
+    location: 'Itajubá, MG',
+    start: '2022-01',
+    summary: 'Sistemas para o setor de energia, de ponta a ponta: da modelagem de dados ao deploy.',
+    achievements: [
+      'Desenvolvo APIs REST em .NET e Node.js com Clean Architecture e DDD, cobertas por testes unitários e de integração.',
+      'Modelo e gerencio dados em PostgreSQL e uso RabbitMQ e Redis para processamento assíncrono, filas e cache.',
+      'Construo interfaces em React e Next.js e conteinerizo as aplicações com Docker, com testes e deploy automatizados no GitHub Actions.',
+      'Aplico IA no fluxo de desenvolvimento, com Spec-Driven Development e harness engineering para agentes.',
+    ],
+  },
+]
+
+/** Newest first; ties keep the data order. */
+export function sortByStartDesc(items: Experience[]): Experience[] {
+  return [...items].sort((a, b) => b.start.localeCompare(a.start))
+}
+
+export function getExperiences(): Experience[] {
+  return sortByStartDesc(experiences)
+}
+
+const education: Education[] = [
+  {
+    course: 'Sistemas de Informação',
+    institution: 'Universidade Federal de Itajubá',
+    startYear: 2020,
+    endYear: 2025,
+  },
+]
+
+export function getEducation(): Education[] {
+  return education
 }

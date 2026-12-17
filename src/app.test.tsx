@@ -139,3 +139,40 @@ describe('about', () => {
     expect(within(about).getByText('Inglês — intermediário')).toBeInTheDocument()
   })
 })
+
+describe('experience', () => {
+  it('EXP-03 shows HVEX, the role, "jan 2022 – atual" and the achievements from the profile', () => {
+    renderApp('/')
+    const section = document.getElementById('experiencia')!
+    const text = section.textContent ?? ''
+
+    expect(text).toContain('HVEX')
+    expect(text).toContain('Analista Desenvolvedor Pleno')
+    expect(within(section).getByText('jan 2022 – atual')).toBeInTheDocument()
+    for (const fact of [
+      '.NET', 'Node.js', 'Clean Architecture', 'DDD', 'testes',
+      'PostgreSQL', 'RabbitMQ', 'Redis', 'React', 'Next.js', 'Docker',
+      'GitHub Actions', 'Spec-Driven Development', 'harness engineering',
+    ]) {
+      expect(text, fact).toContain(fact)
+    }
+  })
+
+  it('EXP-02 the current job reads "atual" in place of an end date', () => {
+    renderApp('/')
+    const section = document.getElementById('experiencia')!
+
+    expect(within(section).getByText(/– atual$/)).toBeInTheDocument()
+  })
+
+  it('EDU-01 shows the degree inside the experience section', () => {
+    renderApp('/')
+    const section = document.getElementById('experiencia')!
+
+    expect(
+      within(section).getByText(
+        'Sistemas de Informação — Universidade Federal de Itajubá (2020 – 2025)',
+      ),
+    ).toBeInTheDocument()
+  })
+})
