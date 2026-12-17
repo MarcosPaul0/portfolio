@@ -1,0 +1,41 @@
+# Portfolio Redesign Tasks
+
+**Approved**: 2026-12-17 - user: "Aprovadas"
+**Slice gate**: `npx vitest run --reporter=verbose`
+**Run all**: `npx vitest run --reporter=verbose`
+**Build**: `npm run build; npm run lint; npx vitest run`
+
+## Slices
+
+- [ ] **S1** Tokens, button, section shell, hero and footer - VIS-03, HERO-04, HERO-05, FOOT-02, MOT-01, MOT-02, MOT-03
+- [ ] **S2** Header: links, active section, reading progress and mobile menu - NAV-02..08
+- [ ] **S3** About, experience, study and stack - ABOUT-03, EXP-04, EDU-02, STUDY-04, STACK-02
+- [ ] **S4** Projects with the featured swap - PROJ-05, PROJ-07..13
+- [ ] **S5** Video previews with mocks - MEDIA-01..07
+- [ ] **S6** Contact with the copy button; whole page held to the captures - CONTACT-04..07, VIS-01, VIS-02
+- [ ] **S7** README, LICENSE and GitHub guide - REPO-02, REPO-03, DOC-02
+
+## Checks
+
+**C1** - The page at 1280px matches the capture (VIS-01)
+Proof: browser captures/redesign-1280.running.png
+**C2** - The page at 375px matches the capture (VIS-02)
+Proof: browser captures/redesign-375.running.png
+**C3** - The open menu matches the capture (NAV-04)
+Proof: browser captures/menu-375.running.png
+**C4** - BriefMe featured matches the capture (PROJ-09)
+Proof: browser captures/projects-briefme-1280.running.png
+**C5** - Fórmula Mágica B3 featured matches the capture (PROJ-13)
+Proof: browser captures/projects-formula-1280.running.png
+**C6** - The copied state matches the capture (CONTACT-04)
+Proof: browser captures/contact-success-1280.running.png
+**C7** - The loading state matches the capture (CONTACT-05)
+Proof: browser captures/contact-loading-1280.running.png
+**C8** - The error state matches the capture (CONTACT-06)
+Proof: browser captures/contact-error-1280.running.png
+
+## Handoff
+
+**Settled mid-build:** none
+**Dispatched:** none
+**Walked:** not yet

@@ -12,6 +12,14 @@
 - **Reason**: There is no backend. Folder rule 5 puts data in services, and the rules stay reachable by unit tests.
 - **Status**: active
 
+### AD-003
+- **Decision**: Motion uses only the four duration and three easing tokens in `src/index.css`, through CSS and the View Transitions API. Every animation answers an action or shows a state; no animation library, no scroll reveal.
+- **Reason**: The user's motion system (`portfolio-redesign/source/Microinteracoes.dc.html`) binds all components.
+- **Trade-off**: Complex choreography would need a new decision.
+- **Scope**: every component
+- **Date**: 2026-12-17
+- **Status**: active
+
 ## Testing
 
 > From `package.json` and `vite.config.ts`. Vitest was chosen and approved by the user in single-page-portfolio Q8 (2026-12-16). There was no test runner before.
