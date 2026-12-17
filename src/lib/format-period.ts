@@ -11,7 +11,7 @@ function formatMonth(yearMonth: string): string {
   return `${name} ${year}`
 }
 
-/** "2022-01", undefined -> "jan 2022 – atual" */
+/** "2022-01", undefined -> "jan 2022 — atual" */
 export function formatPeriod(start: string, end?: string): string {
-  return `${formatMonth(start)} – ${end ? formatMonth(end) : 'atual'}`
+  return `${formatMonth(start)} — ${end ? formatMonth(end) : 'atual'}`
 }

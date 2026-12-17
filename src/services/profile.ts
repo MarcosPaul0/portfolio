@@ -22,9 +22,9 @@ const profile: Profile = {
   photoAlt: 'Foto de Marcos Paulo',
   photoTagline: 'Full stack · IA',
   about: [
-    'Sou engenheiro de software full stack com quase 5 anos de experiência. Hoje, na HVEX, desenvolvo sistemas para o setor de energia e participo dos projetos de ponta a ponta, da modelagem de dados ao deploy.',
-    'No backend trabalho com .NET (C#) e Node.js, aplicando Clean Architecture e DDD; no frontend, com React e Next.js. Sou formado em Sistemas de Informação pela Universidade Federal de Itajubá.',
-    'Agora estou levando a carreira para AI Engineering: já uso IA no fluxo de desenvolvimento, com Spec-Driven Development e harness engineering para agentes, e estudo LLMs, RAG e agentes.',
+    'Engenheiro de software com quase 5 anos de experiência, hoje na HVEX, desenvolvendo sistemas para o setor de energia de ponta a ponta.',
+    'No backend trabalho com .NET (C#) e Node.js usando Clean Architecture e DDD; no frontend, React e Next.js. Sou formado em Sistemas de Informação pela UNIFEI.',
+    'Estou migrando para AI Engineering: aplico Spec-Driven Development e harness engineering para agentes, e estudo LLMs, RAG e agentes.',
   ],
   languages: [
     { name: 'Português', level: 'nativo' },
@@ -60,12 +60,16 @@ const experiences: Experience[] = [
     role: 'Analista Desenvolvedor Pleno',
     location: 'Itajubá, MG',
     start: '2022-01',
-    summary: 'Sistemas para o setor de energia, de ponta a ponta: da modelagem de dados ao deploy.',
+    summary: 'Desenvolvimento de ponta a ponta de sistemas para o setor de energia.',
     achievements: [
-      'Desenvolvo APIs REST em .NET e Node.js com Clean Architecture e DDD, cobertas por testes unitários e de integração.',
-      'Modelo e gerencio dados em PostgreSQL e uso RabbitMQ e Redis para processamento assíncrono, filas e cache.',
-      'Construo interfaces em React e Next.js e conteinerizo as aplicações com Docker, com testes e deploy automatizados no GitHub Actions.',
-      'Aplico IA no fluxo de desenvolvimento, com Spec-Driven Development e harness engineering para agentes.',
+      {
+        label: 'APIs',
+        acronym: true,
+        text: 'REST em .NET e Node.js com Clean Architecture, DDD e testes.',
+      },
+      { label: 'Dados', text: 'PostgreSQL, RabbitMQ e Redis.' },
+      { label: 'Front e entrega', text: 'React e Next.js, Docker e GitHub Actions.' },
+      { label: 'IA', text: 'IA aplicada ao fluxo de desenvolvimento.' },
     ],
   },
 ]
@@ -95,23 +99,19 @@ export function getEducation(): Education[] {
 const studyTopics: StudyTopic[] = [
   {
     name: 'LLMs e engenharia de prompt',
-    description:
-      'Como os modelos de linguagem funcionam, onde falham e como escrever instruções que produzem saídas confiáveis.',
+    description: 'Como os modelos funcionam e como escrever prompts confiáveis.',
   },
   {
     name: 'RAG e embeddings',
-    description:
-      'Busca semântica com embeddings para que o modelo responda com base em documentos e dados próprios.',
+    description: 'Busca semântica e recuperação de contexto para respostas fundamentadas.',
   },
   {
     name: 'Agentes, tool use e MCP',
-    description:
-      'Agentes que chamam ferramentas e se conectam a sistemas reais pelo Model Context Protocol.',
+    description: 'Agentes que usam ferramentas e se conectam a sistemas via MCP.',
   },
   {
     name: 'Avaliação de sistemas com LLM (evals)',
-    description:
-      'Medir a qualidade das respostas com conjuntos de teste e métricas, do jeito que se testa qualquer software.',
+    description: 'Medir qualidade e regressões de aplicações com LLM.',
   },
 ]
 

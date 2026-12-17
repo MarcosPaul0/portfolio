@@ -33,7 +33,14 @@ export type Experience = {
   end?: string
   summary: string
   /** 1 to 4 items */
-  achievements: string[]
+  achievements: Achievement[]
+}
+
+export type Achievement = {
+  label: string
+  /** Shown as written; other labels are set in uppercase */
+  acronym?: boolean
+  text: string
 }
 
 export type Education = {

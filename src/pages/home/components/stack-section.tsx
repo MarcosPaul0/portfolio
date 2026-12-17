@@ -1,31 +1,27 @@
 import { Section, SectionHeading } from '@/components/section'
-import { Badge } from '@/components/ui/badge'
 import { getStackGroups } from '@/services/profile'
 
 export function StackSection() {
-  const groups = getStackGroups()
-
   return (
     <Section id="stack">
       <SectionHeading id="stack" eyebrow="05 / Stack" title="Tecnologias" />
-      <dl className="grid gap-6 sm:grid-cols-2">
-        {groups.map((group) => (
-          <div key={group.category} className="flex flex-col gap-3">
-            <dt className="text-sm font-medium text-muted-foreground">{group.category}</dt>
-            <dd>
-              <ul className="flex flex-wrap gap-2">
-                {group.items.map((item) => (
-                  <li key={item}>
-                    <Badge variant="outline" className="h-7 px-3 text-sm">
-                      {item}
-                    </Badge>
-                  </li>
-                ))}
-              </ul>
-            </dd>
+      <div className="mt-14">
+        {getStackGroups().map((group) => (
+          <div
+            key={group.category}
+            className="grid items-center gap-7 border-t py-5 wide:grid-cols-(--cols-row) wide:gap-8"
+          >
+            <h3 className="font-mono text-label text-muted-foreground">{group.category}</h3>
+            <ul className="flex flex-wrap gap-2">
+              {group.items.map((item) => (
+                <li key={item} className="rounded-item border px-3 py-1.5 text-sm font-medium">
+                  {item}
+                </li>
+              ))}
+            </ul>
           </div>
         ))}
-      </dl>
+      </div>
     </Section>
   )
 }

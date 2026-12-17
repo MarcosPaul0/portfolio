@@ -1,25 +1,30 @@
-import { Sparkles } from 'lucide-react'
-
 import { Section, SectionHeading } from '@/components/section'
 import { getStudyTopics } from '@/services/profile'
 
 export function StudySection() {
-  const topics = getStudyTopics()
-
   return (
     <Section id="estudos">
-      <SectionHeading id="estudos" eyebrow="04 / Rumo a AI Engineer" title="O que estou estudando" />
-      <ul className="grid gap-4 sm:grid-cols-2">
-        {topics.map((topic) => (
-          <li key={topic.name} className="flex gap-4 rounded-xl border bg-card p-5">
-            <Sparkles className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden="true" />
-            <div className="flex flex-col gap-1">
-              <h3 className="font-medium">{topic.name}</h3>
-              <p className="text-sm text-pretty text-muted-foreground">{topic.description}</p>
-            </div>
+      <SectionHeading
+        id="estudos"
+        eyebrow="04 / Rumo a AI Engineer"
+        title="O que estou estudando"
+      />
+      <ol className="mt-14 grid gap-4 snug:grid-cols-2 wide:grid-cols-4">
+        {getStudyTopics().map((topic, index) => (
+          <li
+            key={topic.name}
+            className="flex min-h-59.5 flex-col gap-3.5 rounded-tile border bg-card px-5 py-6"
+          >
+            <span className="font-mono text-label text-primary">
+              {String(index + 1).padStart(2, '0')}
+            </span>
+            <h3 className="text-lg leading-topic font-semibold tracking-near">{topic.name}</h3>
+            <p className="mt-auto text-sm leading-note text-muted-foreground">
+              {topic.description}
+            </p>
           </li>
         ))}
-      </ul>
+      </ol>
     </Section>
   )
 }

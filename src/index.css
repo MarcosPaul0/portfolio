@@ -191,7 +191,7 @@
   }
 }
 
-/* Tailwind only maps aria-current="page"; the header marks sections with "true". */
+/* The header marks the section being read with aria-current="true". */
 @custom-variant aria-current (&[aria-current="true"]);
 
 /* Colors, position and focus ring of anything the visitor can act on. */

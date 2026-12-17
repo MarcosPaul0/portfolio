@@ -67,7 +67,7 @@ Os testes destes requisitos de `single-page-portfolio` mudam junto com eles. Os 
 | PAGE-02 (último item "Contato") | NAV-02; o destino `#contato` continua |
 | NAV-01 (corte em 640px) | NAV-03 (corte em 900px) |
 | ABOUT-02 ("Português — nativo" numa linha) | ABOUT-03 |
-| EXP-02, EXP-03 ("jan 2022 – atual", frases longas) | EXP-04 |
+| EXP-01 (travessão curto no período), EXP-02, EXP-03 ("jan 2022 – atual", frases longas) | EXP-04 |
 | EDU-01 (formação numa linha) | EDU-02 |
 | STACK-01 (marcação `dt`/`dd`) | STACK-02 |
 

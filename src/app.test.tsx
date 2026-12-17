@@ -170,49 +170,54 @@ describe('about', () => {
     }
   })
 
-  it('ABOUT-02 the about section shows Portuguese native and English intermediate', () => {
+  it('ABOUT-03 the about section shows the redesign texts and the languages with their levels', () => {
     renderApp('/')
     const about = document.getElementById('sobre')!
 
-    expect(within(about).getByText('Português — nativo')).toBeInTheDocument()
-    expect(within(about).getByText('Inglês — intermediário')).toBeInTheDocument()
+    expect([...about.querySelectorAll('p')].map((p) => p.textContent).slice(1)).toEqual([
+      'Engenheiro de software com quase 5 anos de experiência, hoje na HVEX, desenvolvendo sistemas para o setor de energia de ponta a ponta.',
+      'No backend trabalho com .NET (C#) e Node.js usando Clean Architecture e DDD; no frontend, React e Next.js. Sou formado em Sistemas de Informação pela UNIFEI.',
+      'Estou migrando para AI Engineering: aplico Spec-Driven Development e harness engineering para agentes, e estudo LLMs, RAG e agentes.',
+    ])
+    expect(within(about).getByRole('heading', { level: 3, name: 'Idiomas' })).toBeInTheDocument()
+    expect(within(about).getAllByRole('listitem').map((li) => li.textContent)).toEqual([
+      'Português nativo',
+      'Inglês intermediário',
+    ])
   })
 })
 
 describe('experience', () => {
-  it('EXP-03 shows HVEX, the role, "jan 2022 – atual" and the achievements from the profile', () => {
-    renderApp('/')
-    const section = document.getElementById('experiencia')!
-    const text = section.textContent ?? ''
-
-    expect(text).toContain('HVEX')
-    expect(text).toContain('Analista Desenvolvedor Pleno')
-    expect(within(section).getByText('jan 2022 – atual')).toBeInTheDocument()
-    for (const fact of [
-      '.NET', 'Node.js', 'Clean Architecture', 'DDD', 'testes',
-      'PostgreSQL', 'RabbitMQ', 'Redis', 'React', 'Next.js', 'Docker',
-      'GitHub Actions', 'Spec-Driven Development', 'harness engineering',
-    ]) {
-      expect(text, fact).toContain(fact)
-    }
-  })
-
-  it('EXP-02 the current job reads "atual" in place of an end date', () => {
+  it('EXP-04 shows the period, the role, HVEX and the four labelled boxes', () => {
     renderApp('/')
     const section = document.getElementById('experiencia')!
 
-    expect(within(section).getByText(/– atual$/)).toBeInTheDocument()
-  })
-
-  it('EDU-01 shows the degree inside the experience section', () => {
-    renderApp('/')
-    const section = document.getElementById('experiencia')!
-
+    expect(within(section).getByText('jan 2022 — atual')).toHaveClass('uppercase')
     expect(
-      within(section).getByText(
-        'Sistemas de Informação — Universidade Federal de Itajubá (2020 – 2025)',
-      ),
+      within(section).getByRole('heading', { level: 3, name: 'Analista Desenvolvedor Pleno · HVEX' }),
     ).toBeInTheDocument()
+    expect(
+      within(section).getByText('Desenvolvimento de ponta a ponta de sistemas para o setor de energia.'),
+    ).toBeInTheDocument()
+    expect(
+      within(section)
+        .getAllByRole('heading', { level: 4 })
+        .map((h) => [h.textContent, h.nextElementSibling?.textContent]),
+    ).toEqual([
+      ['APIs', 'REST em .NET e Node.js com Clean Architecture, DDD e testes.'],
+      ['Dados', 'PostgreSQL, RabbitMQ e Redis.'],
+      ['Front e entrega', 'React e Next.js, Docker e GitHub Actions.'],
+      ['IA', 'IA aplicada ao fluxo de desenvolvimento.'],
+    ])
+  })
+
+  it('EDU-02 shows the degree, the university and the years', () => {
+    renderApp('/')
+    const section = document.getElementById('experiencia')!
+    const degree = within(section).getByRole('heading', { level: 3, name: 'Sistemas de Informação' })
+
+    expect(degree.nextElementSibling).toHaveTextContent('Universidade Federal de Itajubá')
+    expect(degree.closest('li')).toHaveTextContent('2020 — 2025')
   })
 })
 
@@ -264,16 +269,32 @@ describe('study and stack', () => {
     ])
   })
 
-  it('STACK-01 the stack section groups technologies under each category name', () => {
+  it('STUDY-04 numbers the topics and shows the redesign descriptions', () => {
+    renderApp('/')
+    const section = document.getElementById('estudos')!
+    const cards = within(section).getAllByRole('listitem')
+
+    expect(cards.map((li) => [li.firstElementChild?.textContent, li.lastElementChild?.textContent])).toEqual([
+      ['01', 'Como os modelos funcionam e como escrever prompts confiáveis.'],
+      ['02', 'Busca semântica e recuperação de contexto para respostas fundamentadas.'],
+      ['03', 'Agentes que usam ferramentas e se conectam a sistemas via MCP.'],
+      ['04', 'Medir qualidade e regressões de aplicações com LLM.'],
+    ])
+  })
+
+  it('STACK-02 the stack section shows each category as h3 followed by its items', () => {
     renderApp('/')
     const section = document.getElementById('stack')!
     const groups = getStackGroups()
 
     expect(groups.length).toBeGreaterThan(1)
+    expect(
+      within(section).getAllByRole('heading', { level: 3 }).map((h) => h.textContent),
+    ).toEqual(groups.map((group) => group.category))
     for (const group of groups) {
-      const term = within(section).getByText(group.category, { selector: 'dt' })
-      const items = term.nextElementSibling as HTMLElement
-      expect(items.tagName).toBe('DD')
+      const items = within(section).getByRole('heading', { level: 3, name: group.category })
+        .nextElementSibling as HTMLElement
+      expect(items.tagName).toBe('UL')
       expect(within(items).getAllByRole('listitem').map((li) => li.textContent)).toEqual(group.items)
     }
   })

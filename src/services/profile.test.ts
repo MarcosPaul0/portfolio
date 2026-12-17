@@ -11,7 +11,7 @@ const job = (company: string, start: string, end?: string): Experience => ({
   start,
   end,
   summary: '',
-  achievements: ['x'],
+  achievements: [{ label: 'x', text: 'x' }],
 })
 
 describe('experiences', () => {
