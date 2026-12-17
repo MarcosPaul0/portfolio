@@ -1,5 +1,5 @@
 import { execSync } from 'node:child_process'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 
@@ -21,6 +21,20 @@ function sectionBody(markdown: string, heading: string): string {
   const next = rest.search(/^## /m)
   return (next === -1 ? rest : rest.slice(0, next)).trim()
 }
+
+describe('readme', () => {
+  it('MEDIA-07 README.md says which file to replace for each project video', () => {
+    const section = sectionBody(read('README.md'), 'Vídeos dos projetos')
+    const files = [...section.matchAll(/`(src\/assets\/previews\/[\w-]+\.webm)`/g)].map((m) => m[1])
+
+    expect(files).toEqual([
+      'src/assets/previews/unidash.webm',
+      'src/assets/previews/brief-me.webm',
+      'src/assets/previews/magic-formula.webm',
+    ])
+    for (const file of files) expect(existsSync(path.join(root, file)), file).toBe(true)
+  })
+})
 
 describe('linkedin copy', () => {
   it('DOC-01 docs/linkedin.md has a title and an about text rewritten for AI Engineer', () => {

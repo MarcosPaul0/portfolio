@@ -37,7 +37,7 @@ export function Header() {
       <div className="mx-auto flex h-(--header-height) max-w-page items-center justify-between gap-6 px-6">
         <a
           href="#inicio"
-          className="flex items-center gap-2.5 text-brand font-semibold tracking-near"
+          className="flex items-center gap-2.5 text-logo font-semibold tracking-near"
         >
           <span
             aria-hidden="true"

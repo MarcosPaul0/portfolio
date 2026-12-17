@@ -28,7 +28,7 @@
     --text-ui: 0.9375rem;
     --text-base: 1rem;
     --text-base--line-height: normal;
-    --text-brand: 1.0625rem;
+    --text-logo: 1.0625rem;
     --text-lg: 1.125rem;
     --text-lg--line-height: normal;
     --text-lede: 1.1875rem;
@@ -81,6 +81,15 @@
     --default-transition-timing-function: var(--ease-out);
 
     --animate-menu-in: menu-in var(--dur-base) var(--ease-out);
+    --animate-shimmer: shimmer 1200ms linear infinite;
+    @keyframes shimmer {
+        from {
+            background-position: 200% 0;
+        }
+        to {
+            background-position: -200% 0;
+        }
+    }
     --animate-swap-in: swap-in var(--dur-base) var(--ease-out);
     @keyframes swap-in {
         from {
@@ -144,6 +153,7 @@
     --secondary: oklch(0.24 0.008 163);
     --secondary-foreground: var(--foreground);
     --muted: oklch(0.24 0.008 163);
+    --shine: oklch(0.3 0.008 163);
     --muted-foreground: oklch(0.72 0.01 163);
     --accent: oklch(0.26 0.01 163);
     --accent-foreground: var(--foreground);
@@ -259,6 +269,12 @@
 ::view-transition-group(*) {
   animation-duration: var(--dur-slow);
   animation-timing-function: var(--ease-out);
+}
+
+@utility skeleton {
+  background: linear-gradient(90deg, var(--muted) 0%, var(--shine) 50%, var(--muted) 100%);
+  background-size: 200% 100%;
+  animation: var(--animate-shimmer);
 }
 
 @utility bg-hero-grid {

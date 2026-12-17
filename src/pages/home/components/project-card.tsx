@@ -5,6 +5,7 @@ import { ExternalLink } from '@/components/external-link'
 import { Button, buttonVariants } from '@/components/ui/button'
 import type { NumberedProject } from '@/services/projects'
 
+import { useProjectPreview } from '../hooks/use-project-preview'
 import { ProjectMedia } from './project-media'
 
 const actionClass = buttonVariants({ variant: 'outline', size: 'sm' })
@@ -136,6 +137,7 @@ type ProjectCardProps = {
 
 export function ProjectCard({ project, featured, animated, titleRef, onSelect }: ProjectCardProps) {
   const cardRef = useRef<HTMLLIElement>(null)
+  const preview = useProjectPreview()
 
   useEffect(() => {
     cardRef.current?.style.setProperty('view-transition-name', `project-${project.id}`)
@@ -145,13 +147,14 @@ export function ProjectCard({ project, featured, animated, titleRef, onSelect }:
     <li
       ref={cardRef}
       data-featured={featured}
+      {...preview.cardProps}
       className={`group/card relative flex min-w-0 flex-col gap-4 rounded-project border bg-card p-3.5 transition-card focus-within:border-primary/40 hover:border-primary/40 motion-safe:focus-within:-translate-y-0.5 motion-safe:hover:-translate-y-0.5 ${
         featured
           ? 'ring-1 ring-primary/35 wide:col-span-2 wide:row-span-2'
           : 'motion-safe:active:translate-y-0 motion-safe:active:scale-press'
       } ${featured && animated ? 'animate-swap-in' : ''}`}
     >
-      <ProjectMedia project={project} featured={featured} />
+      <ProjectMedia project={project} featured={featured} preview={preview} />
       {featured ? (
         <FeaturedDetails project={project} titleRef={titleRef} />
       ) : (

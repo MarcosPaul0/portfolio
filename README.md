@@ -1,32 +1,15 @@
-# React + TypeScript + Vite
+# Portfólio de Marcos Paulo
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+## Vídeos dos projetos
 
-Currently, two official plugins are available:
+Cada card de projeto mostra uma ilustração da interface e toca um vídeo mudo, em loop, quando recebe o mouse ou o foco. Os três vídeos atuais são mocks. Para colocar um vídeo real, troque o arquivo do projeto e mantenha o nome:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+| Projeto | Arquivo |
+| --- | --- |
+| UniDash | `src/assets/previews/unidash.webm` |
+| BriefMe | `src/assets/previews/brief-me.webm` |
+| Fórmula Mágica B3 | `src/assets/previews/magic-formula.webm` |
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+- O quadro recorta o vídeo (`object-cover`) e fica mais largo no card em destaque. Grave em 16:9 e deixe o importante no centro.
+- Para usar `.mp4`, coloque o arquivo na mesma pasta e ajuste o `import` em `src/services/projects.ts`.
+- Um projeto sem `previewVideo` mostra só a ilustração, sem o selo "Prévia em vídeo".

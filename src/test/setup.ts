@@ -7,6 +7,10 @@ import { FakeIntersectionObserver } from './intersection'
 // jsdom does not implement scrollIntoView.
 Element.prototype.scrollIntoView = function scrollIntoView() {}
 
+// jsdom does not implement playback; src/test/media.ts fakes it where a test needs it.
+HTMLMediaElement.prototype.play = async () => {}
+HTMLMediaElement.prototype.pause = () => {}
+
 // jsdom has no layout, so tests say what is on screen with intersect().
 globalThis.IntersectionObserver = FakeIntersectionObserver
 

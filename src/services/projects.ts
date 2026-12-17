@@ -1,3 +1,7 @@
+// Mock previews: see "Vídeos dos projetos" in README.md to replace them.
+import briefMePreview from '@/assets/previews/brief-me.webm'
+import magicFormulaPreview from '@/assets/previews/magic-formula.webm'
+import unidashPreview from '@/assets/previews/unidash.webm'
 import type { Project } from '@/types/project'
 
 const github = (repository: string) => `https://github.com/MarcosPaul0/${repository}`
@@ -18,6 +22,7 @@ const projects: Project[] = [
       'Reúne os dados dos cursos em dashboards interativos, com indicadores institucionais e de desempenho.',
     tags: ['Next.js', 'NestJS', 'Prisma', 'PostgreSQL', 'Recharts', 'Docker'],
     featured: true,
+    previewVideo: unidashPreview,
     repositoryUrl: github('unidash'),
   },
   {
@@ -32,6 +37,7 @@ const projects: Project[] = [
     result:
       'Fluxo completo, do rascunho ao aceite, com três papéis. Se dois designers disputam um briefing, só o primeiro fica com ele.',
     tags: ['.NET 10', 'Blazor Server', 'Clean Architecture', 'PostgreSQL', 'MinIO'],
+    previewVideo: briefMePreview,
     repositoryUrl: github('brief-me'),
   },
   {
@@ -46,6 +52,7 @@ const projects: Project[] = [
     result:
       'Da importação dos dados à carteira recomendada em lotes, com calendário de revisões.',
     tags: ['TypeScript', 'Node.js', 'Python', 'SQLite', 'Turborepo'],
+    previewVideo: magicFormulaPreview,
     repositoryUrl: github('magic-formula'),
   },
 ]

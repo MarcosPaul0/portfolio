@@ -7,23 +7,22 @@ import { Section, SectionHeading } from '@/components/section'
 import { allRepositoriesUrl, getProjects, highlightProject } from '@/services/projects'
 import type { Project } from '@/types/project'
 
+import { useMediaQuery } from '../hooks/use-media-query'
 import { ProjectCard } from './project-card'
 
 type ProjectsSectionProps = {
   projects?: Project[]
 }
 
-const prefersReducedMotion = () =>
-  window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
-
 export function ProjectsSection({ projects = getProjects() }: ProjectsSectionProps) {
   const [selectedId, setSelectedId] = useState(projects[0]?.id)
   const [animated, setAnimated] = useState(false)
   const [announcement, setAnnouncement] = useState('')
+  const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)')
   const titleRef = useRef<HTMLHeadingElement>(null)
 
   const select = (project: Project) => {
-    const useViewTransition = 'startViewTransition' in document && !prefersReducedMotion()
+    const useViewTransition = 'startViewTransition' in document && !reducedMotion
     const apply = () =>
       flushSync(() => {
         setSelectedId(project.id)

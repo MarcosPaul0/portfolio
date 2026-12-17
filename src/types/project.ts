@@ -11,6 +11,8 @@ export type Project = {
   /** Only what the project's README states: no metrics or users that were not informed */
   result: string
   tags: string[]
+  /** Muted loop shown on hover; without it the card shows only the illustration */
+  previewVideo?: string
   featured?: boolean
   repositoryUrl?: string
   liveUrl?: string
