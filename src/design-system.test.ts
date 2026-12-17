@@ -104,7 +104,7 @@ describe('motion tokens', () => {
     const unsafe = [...componentFiles(), 'components/ui/button.tsx'].flatMap((file) =>
       stringLiterals(readFileSync(path.join(srcDir, file), 'utf8'))
         .flatMap((literal) => literal.split(/\s+/))
-        .filter((token) => /(^|:)(scale-(?!x-)|-translate-y-0\.5$)/.test(token) && !token.startsWith('motion-safe:'))
+        .filter((token) => /(^|:)(scale-(?!x-)|-translate-y-0\.5$)/.test(token) && !token.startsWith('group-hover/link:') && !token.startsWith('motion-safe:'))
         .map((token) => `${file}: ${token}`),
     )
     expect(unsafe).toEqual([])

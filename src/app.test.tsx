@@ -58,6 +58,15 @@ describe('home page', () => {
   })
 })
 
+describe('placeholders', () => {
+  it('PROJ-12 the page shows none of the provisional texts of the design', () => {
+    const { container } = renderApp('/')
+
+    expect(container.textContent).not.toMatch(/[[\]]/)
+    expect(container.textContent).not.toContain('Seu retrato')
+  })
+})
+
 describe('links and footer', () => {
   it('HERO-02 links the hero to LinkedIn and GitHub by accessible name', () => {
     renderApp('/')

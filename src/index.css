@@ -81,6 +81,13 @@
     --default-transition-timing-function: var(--ease-out);
 
     --animate-menu-in: menu-in var(--dur-base) var(--ease-out);
+    --animate-swap-in: swap-in var(--dur-base) var(--ease-out);
+    @keyframes swap-in {
+        from {
+            opacity: 0.4;
+            transform: scale(0.985);
+        }
+    }
     @keyframes menu-in {
         from {
             opacity: 0;
@@ -94,6 +101,7 @@
     --font-heading: var(--font-sans);
     --font-sans: 'Geist Variable', sans-serif;
     --color-brand: var(--brand);
+    --color-brand-tint: color-mix(in oklch, var(--brand) 12%, var(--card));
     --color-ring: var(--ring);
     --color-input: var(--input);
     --color-border: var(--border);
@@ -156,6 +164,8 @@
     --cols-hero: minmax(0, 7fr) minmax(0, 5fr);
     --cols-about: minmax(0, 5fr) minmax(0, 7fr);
     --cols-row: 12.5rem minmax(0, 1fr);
+    --cols-sidebar: 3.5rem minmax(0, 1fr);
+    --cols-ranking: 1.5rem 3.5rem minmax(0, 1fr);
 }
 
 @layer base {
@@ -207,6 +217,48 @@
 
 @utility transition-nudge {
   transition: translate var(--dur-fast) var(--ease-out);
+}
+
+@utility transition-card {
+  transition:
+    border-color 200ms var(--ease-out),
+    translate 200ms var(--ease-out),
+    scale var(--dur-instant) var(--ease-out);
+}
+
+@utility scale-press {
+  scale: 0.985;
+}
+
+/* Bars of the project illustrations, in percent. */
+@utility pct-h-* {
+  height: calc(--value(integer) * 1%);
+}
+
+@utility pct-w-* {
+  width: calc(--value(integer) * 1%);
+}
+
+/* Decorative 01, 02, 03... of the ranking illustration. */
+@utility rank-list {
+  counter-reset: rank;
+}
+
+@utility rank-number {
+  &::before {
+    counter-increment: rank;
+    content: counter(rank, decimal-leading-zero);
+  }
+}
+
+/* Keeps the sticky header above the cards while they trade places. */
+@utility header-transition {
+  view-transition-name: header;
+}
+
+::view-transition-group(*) {
+  animation-duration: var(--dur-slow);
+  animation-timing-function: var(--ease-out);
 }
 
 @utility bg-hero-grid {

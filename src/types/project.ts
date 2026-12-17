@@ -1,7 +1,15 @@
+export type ProjectIllustration = 'dashboard' | 'board' | 'ranking'
+
 export type Project = {
   id: string
   title: string
-  description: string
+  /** Shown in the window bar of the preview */
+  slug: string
+  illustration: ProjectIllustration
+  problem: string
+  solution: string
+  /** Only what the project's README states: no metrics or users that were not informed */
+  result: string
   tags: string[]
   featured?: boolean
   repositoryUrl?: string
