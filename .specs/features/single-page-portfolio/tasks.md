@@ -13,7 +13,7 @@ Before S1, outside any slice (design.md Risks, N5): append `Profile.pdf` to `.gi
   Where: `index.html`; `src/types/profile.ts`; `src/services/profile.ts`; `src/assets/marcos-paulo.jpg`; `src/pages/home/components/hero-section.tsx`; delete `skills-list.tsx`; `src/app.test.tsx`; `src/repo.test.ts`
 - [x] **S2** Design tokens and the guards that keep them - DS-02..05
   Where: `src/index.css` (dark-only `:root`, `--brand`, `--header-height`, `scroll-padding-top`); `src/design-system.test.ts`
-- [ ] **S3** External links, hero social links and footer - LINK-01, HERO-02, FOOT-01
+- [x] **S3** External links, hero social links and footer - LINK-01, HERO-02, FOOT-01
   Where: `src/components/external-link.tsx`, `src/components/layout/footer.tsx`
 - [ ] **S4** Contact section - CONTACT-01..03
   Where: `src/components/section.tsx`, `src/pages/home/components/contact-section.tsx`

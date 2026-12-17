@@ -1,6 +1,7 @@
-import { screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 
+import { ExternalLink } from '@/components/external-link'
 import { renderApp } from '@/test/render-app'
 
 describe('home page', () => {
@@ -30,5 +31,53 @@ describe('home page', () => {
 
     expect(text).not.toContain('Olá, eu sou desenvolvedor.')
     expect(text).not.toMatch(/©\s*\d{4}\s*Portfólio/)
+  })
+})
+
+describe('links and footer', () => {
+  it('HERO-02 links the hero to LinkedIn and GitHub by accessible name', () => {
+    renderApp('/')
+    const hero = document.getElementById('inicio')!
+
+    expect(
+      within(hero).getByRole('link', { name: 'LinkedIn' }),
+    ).toHaveAttribute('href', 'https://www.linkedin.com/in/marcospaul0/')
+    expect(within(hero).getByRole('link', { name: 'GitHub' })).toHaveAttribute(
+      'href',
+      'https://github.com/MarcosPaul0',
+    )
+  })
+
+  it('LINK-01 every link to another domain opens in a new tab with noopener noreferrer', () => {
+    const { container } = renderApp('/')
+    const external = [
+      ...container.querySelectorAll<HTMLAnchorElement>('a[href^="http"]'),
+    ]
+
+    expect(external.length).toBeGreaterThan(0)
+    for (const link of external) {
+      expect(link, link.href).toHaveAttribute('target', '_blank')
+      expect(link, link.href).toHaveAttribute('rel', 'noopener noreferrer')
+    }
+  })
+
+  it('LINK-01 ExternalLink keeps same-page and mailto links in the same tab', () => {
+    render(
+      <>
+        <ExternalLink href="#contato">a</ExternalLink>
+        <ExternalLink href="mailto:x@y.z">b</ExternalLink>
+      </>,
+    )
+    for (const name of ['a', 'b']) {
+      expect(screen.getByRole('link', { name })).not.toHaveAttribute('target')
+    }
+  })
+
+  it('FOOT-01 the footer shows © <current year> Marcos Paulo', () => {
+    renderApp('/')
+
+    expect(screen.getByRole('contentinfo')).toHaveTextContent(
+      `© ${new Date().getFullYear()} Marcos Paulo`,
+    )
   })
 })

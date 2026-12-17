@@ -11,3 +11,9 @@ export type Profile = {
   about: string[]
   languages: Language[]
 }
+
+export type ContactLink = {
+  kind: 'linkedin' | 'github' | 'email'
+  label: string
+  href: string
+}

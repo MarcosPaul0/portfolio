@@ -1,4 +1,4 @@
-import type { Profile } from '@/types/profile'
+import type { ContactLink, Profile } from '@/types/profile'
 
 const profile: Profile = {
   name: 'Marcos Paulo',
@@ -19,4 +19,22 @@ const profile: Profile = {
 
 export function getProfile(): Profile {
   return profile
+}
+
+const contactLinks: ContactLink[] = [
+  {
+    kind: 'linkedin',
+    label: 'LinkedIn',
+    href: 'https://www.linkedin.com/in/marcospaul0/',
+  },
+  { kind: 'github', label: 'GitHub', href: 'https://github.com/MarcosPaul0' },
+  {
+    kind: 'email',
+    label: 'marcosphip7@gmail.com',
+    href: 'mailto:marcosphip7@gmail.com',
+  },
+]
+
+export function getContactLinks(): ContactLink[] {
+  return contactLinks
 }

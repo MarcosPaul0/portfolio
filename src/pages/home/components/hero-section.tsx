@@ -1,10 +1,14 @@
 import { MapPin } from 'lucide-react'
 
 import photo from '@/assets/marcos-paulo.jpg'
-import { getProfile } from '@/services/profile'
+import { ContactIcon } from './contact-icon'
+import { ExternalLink } from '@/components/external-link'
+import { buttonVariants } from '@/components/ui/button'
+import { getContactLinks, getProfile } from '@/services/profile'
 
 export function HeroSection() {
   const profile = getProfile()
+  const socialLinks = getContactLinks().filter((link) => link.kind !== 'email')
 
   return (
     <section
@@ -27,6 +31,19 @@ export function HeroSection() {
           <MapPin className="size-4" aria-hidden="true" />
           {profile.location}
         </p>
+        <ul className="flex flex-wrap gap-3 pt-2">
+          {socialLinks.map((link) => (
+            <li key={link.kind}>
+              <ExternalLink
+                href={link.href}
+                className={buttonVariants({ variant: 'outline', size: 'lg' })}
+              >
+                <ContactIcon kind={link.kind} className="size-4" />
+                {link.label}
+              </ExternalLink>
+            </li>
+          ))}
+        </ul>
       </div>
       <img
         src={photo}
