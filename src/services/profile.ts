@@ -2,6 +2,7 @@ import type {
   ContactLink,
   Education,
   Experience,
+  NavItem,
   Profile,
   StackGroup,
   StudyTopic,
@@ -137,3 +138,12 @@ const stackGroups: StackGroup[] = [
 export function getStackGroups(): StackGroup[] {
   return stackGroups
 }
+
+export const navItems: NavItem[] = [
+  { href: '#sobre', label: 'Sobre' },
+  { href: '#experiencia', label: 'Experiência' },
+  { href: '#projetos', label: 'Projetos' },
+  { href: '#estudos', label: 'Estudos' },
+  { href: '#stack', label: 'Stack' },
+  { href: '#contato', label: 'Contato' },
+]

@@ -1,4 +1,5 @@
 import { render, screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 
 import { ExternalLink } from '@/components/external-link'
@@ -237,5 +238,76 @@ describe('study and stack', () => {
       expect(items.tagName).toBe('DD')
       expect(within(items).getAllByRole('listitem').map((li) => li.textContent)).toEqual(group.items)
     }
+  })
+})
+
+describe('page structure and navigation', () => {
+  it('PAGE-01 renders the sections in order: inicio, sobre, experiencia, projetos, estudos, stack, contato', () => {
+    const { container } = renderApp('/')
+    const ids = [...container.querySelectorAll('main section[id]')].map((s) => s.id)
+
+    expect(ids).toEqual(['inicio', 'sobre', 'experiencia', 'projetos', 'estudos', 'stack', 'contato'])
+  })
+
+  it('PAGE-02 each header menu item points at the section with that id', () => {
+    renderApp('/')
+    const nav = screen.getByRole('navigation', { name: 'Seções' })
+    const hrefs = within(nav).getAllByRole('link').map((a) => a.getAttribute('href'))
+
+    expect(hrefs).toEqual(['#sobre', '#experiencia', '#projetos', '#estudos', '#stack', '#contato'])
+    for (const href of hrefs) {
+      expect(document.querySelector(`section${href ?? ""}`), href ?? "").not.toBeNull()
+    }
+  })
+
+  it('PAGE-02 arriving with a hash scrolls that section into view', () => {
+    const scrolled: Element[] = []
+    const original = Element.prototype.scrollIntoView
+    Element.prototype.scrollIntoView = function (this: Element) {
+      scrolled.push(this)
+    }
+    try {
+      renderApp('/#projetos')
+      expect(scrolled.map((el) => el.id)).toEqual(['projetos'])
+    } finally {
+      Element.prototype.scrollIntoView = original
+    }
+  })
+
+  it('PAGE-03 the /projects redirect lands scrolled on the projetos section', () => {
+    const scrolled: string[] = []
+    const original = Element.prototype.scrollIntoView
+    Element.prototype.scrollIntoView = function (this: Element) {
+      scrolled.push(this.id)
+    }
+    try {
+      renderApp('/projects')
+      expect(scrolled).toContain('projetos')
+    } finally {
+      Element.prototype.scrollIntoView = original
+    }
+  })
+
+  it('NAV-01 below 640px the items hide behind "Abrir menu"; opening shows them and using one closes it', async () => {
+    const user = userEvent.setup()
+    renderApp('/')
+
+    // Width is handled by CSS: desktop nav hidden below sm, toggle hidden from sm.
+    expect(screen.getByRole('navigation', { name: 'Seções' })).toHaveClass('hidden', 'sm:flex')
+    const toggle = screen.getByRole('button', { name: 'Abrir menu' })
+    expect(toggle).toHaveClass('sm:hidden')
+    expect(toggle).toHaveAttribute('aria-expanded', 'false')
+    expect(screen.queryByRole('navigation', { name: 'Seções (menu)' })).not.toBeInTheDocument()
+
+    await user.click(toggle)
+    const menu = screen.getByRole('navigation', { name: 'Seções (menu)' })
+    expect(screen.getByRole('button', { name: 'Fechar menu' })).toHaveAttribute('aria-expanded', 'true')
+    expect(within(menu).getAllByRole('link').map((a) => a.textContent)).toEqual([
+      'Sobre', 'Experiência', 'Projetos', 'Estudos', 'Stack', 'Contato',
+    ])
+
+    await user.click(within(menu).getByRole('link', { name: 'Projetos' }))
+    expect(screen.queryByRole('navigation', { name: 'Seções (menu)' })).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Abrir menu' })).toHaveAttribute('aria-expanded', 'false')
   })
 })

@@ -25,7 +25,7 @@ Before S1, outside any slice (design.md Risks, N5): append `Profile.pdf` to `.gi
   (PAGE-03 moved here from S9: deleting the page needs the redirect in the same commit)
   Where: `npx shadcn@latest add badge`; `src/services/projects.ts`, `src/types/project.ts`; move `project-card.tsx` to the home page; delete `src/pages/projects/`
 - [x] **S8** Study and stack sections - STUDY-01..03, STACK-01
-- [ ] **S9** Page order, anchor navigation, mobile menu and scroll to the hash - PAGE-01, PAGE-02, NAV-01
+- [x] **S9** Page order, anchor navigation, mobile menu and scroll to the hash - PAGE-01, PAGE-02, NAV-01
   Where: `src/components/layout/header.tsx`, `src/pages/home/hooks/use-scroll-to-hash.ts`, `src/routes.tsx`
 - [ ] **S10** LinkedIn copy and the repository guard - DOC-01, REPO-01
   Where: `docs/linkedin.md`, `src/repo.test.ts`

@@ -47,3 +47,8 @@ export type StackGroup = {
   category: string
   items: string[]
 }
+
+export type NavItem = {
+  href: `#${string}`
+  label: string
+}
