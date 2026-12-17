@@ -25,4 +25,4 @@
 
 ## Handoff
 
-Feature `single-page-portfolio`: spec approved 2026-12-16; design written, cold review dispatched.
+Feature `single-page-portfolio` done 2026-12-16 on branch `feat/single-page-portfolio`: 10 slices committed, check_proofs 38/38, Verifier PASS, validate_verification exit 0. Not pushed (no remote). The phone number is in local git history (commits before 860e15b) - rewrite before any push if the user agrees.
