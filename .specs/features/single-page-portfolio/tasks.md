@@ -33,10 +33,10 @@ Before S1, outside any slice (design.md Risks, N5): append `Profile.pdf` to `.gi
 ## Checks
 
 **C1** - The page reads well on dark at 375px and 1280px wide: no horizontal scroll, the hero photo and name in the first screen, and the emerald accent on eyebrows, links and the featured badge (DS-02)
-Proof: browser walk of `npm run dev` at both widths, logged under Walked
+Proof: walk (pictures kept in captures/page-1280.running.png and captures/page-375.running.png)
 
 ## Handoff
 
 **Settled mid-build:** none
 **Dispatched:** none
-**Walked:** none
+**Walked:** 2026-12-16, `npm run build` + `vite preview` at http://localhost:4173/, chrome-headless-shell screenshots at 1280px and 375px wide (no sign-in, static data). P1 hero: name, headline, location, GitHub photo with emerald ring and LinkedIn/GitHub buttons in the first screen at both widths. P1 experience/projects: HVEX timeline with 4 achievements and UNIFEI degree; UniDash full-width card with "Destaque" badge, then BriefMe, Fórmula Mágica B3, Autoria Store with "Código" links. P2: study topics grid, stack grouped by category, contact cards (LinkedIn, GitHub, e-mail), footer "© 2026 Marcos Paulo". At 375px the header shows the menu toggle instead of the items and nothing overflows sideways; at 1280px the six anchor items show. C1 holds.
