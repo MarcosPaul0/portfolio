@@ -1,10 +1,10 @@
-import { createBrowserRouter } from 'react-router-dom'
+import { createBrowserRouter, type RouteObject } from 'react-router-dom'
 
 import { AppLayout } from '@/components/layout/app-layout'
 import { HomePage } from '@/pages/home'
 import { ProjectsPage } from '@/pages/projects'
 
-export const router = createBrowserRouter([
+export const routes: RouteObject[] = [
   {
     element: <AppLayout />,
     children: [
@@ -12,4 +12,6 @@ export const router = createBrowserRouter([
       { path: '/projects', element: <ProjectsPage /> },
     ],
   },
-])
+]
+
+export const router = createBrowserRouter(routes)
