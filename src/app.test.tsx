@@ -2,7 +2,7 @@ import { render, screen, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 
 import { ExternalLink } from '@/components/external-link'
-import { getProfile } from '@/services/profile'
+import { getProfile, getStackGroups, getStudyTopics } from '@/services/profile'
 import { renderApp } from '@/test/render-app'
 
 describe('home page', () => {
@@ -184,5 +184,58 @@ describe('routes', () => {
     expect(router.state.location.pathname).toBe('/')
     expect(router.state.location.hash).toBe('#projetos')
     expect(await screen.findByRole('heading', { level: 2, name: 'O que construí' })).toBeInTheDocument()
+  })
+})
+
+describe('study and stack', () => {
+  it('STUDY-01 the study section is titled "O que estou estudando" and shows each topic with a sentence', () => {
+    renderApp('/')
+    const section = document.getElementById('estudos')!
+
+    expect(
+      within(section).getByRole('heading', { level: 2, name: 'O que estou estudando' }),
+    ).toBeInTheDocument()
+    for (const topic of getStudyTopics()) {
+      expect(within(section).getByRole('heading', { level: 3, name: topic.name })).toBeInTheDocument()
+      expect(topic.description).not.toBe('')
+      expect(within(section).getByText(topic.description)).toBeInTheDocument()
+    }
+  })
+
+  it('STUDY-02 the study section sits between projetos and stack', () => {
+    const { container } = renderApp('/')
+    const ids = [...container.querySelectorAll('section[id]')].map((s) => s.id)
+
+    expect(ids.indexOf('estudos')).toBe(ids.indexOf('projetos') + 1)
+    expect(ids.indexOf('stack')).toBe(ids.indexOf('estudos') + 1)
+  })
+
+  it('STUDY-03 lists the four AI topics', () => {
+    renderApp('/')
+    const section = document.getElementById('estudos')!
+    const names = within(section)
+      .getAllByRole('heading', { level: 3 })
+      .map((h) => h.textContent)
+
+    expect(names).toEqual([
+      'LLMs e engenharia de prompt',
+      'RAG e embeddings',
+      'Agentes, tool use e MCP',
+      'Avaliação de sistemas com LLM (evals)',
+    ])
+  })
+
+  it('STACK-01 the stack section groups technologies under each category name', () => {
+    renderApp('/')
+    const section = document.getElementById('stack')!
+    const groups = getStackGroups()
+
+    expect(groups.length).toBeGreaterThan(1)
+    for (const group of groups) {
+      const term = within(section).getByText(group.category, { selector: 'dt' })
+      const items = term.nextElementSibling as HTMLElement
+      expect(items.tagName).toBe('DD')
+      expect(within(items).getAllByRole('listitem').map((li) => li.textContent)).toEqual(group.items)
+    }
   })
 })

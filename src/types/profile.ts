@@ -37,3 +37,13 @@ export type Education = {
   startYear: number
   endYear: number
 }
+
+export type StudyTopic = {
+  name: string
+  description: string
+}
+
+export type StackGroup = {
+  category: string
+  items: string[]
+}

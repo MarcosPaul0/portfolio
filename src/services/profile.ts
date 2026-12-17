@@ -3,6 +3,8 @@ import type {
   Education,
   Experience,
   Profile,
+  StackGroup,
+  StudyTopic,
 } from '@/types/profile'
 
 const profile: Profile = {
@@ -80,4 +82,58 @@ const education: Education[] = [
 
 export function getEducation(): Education[] {
   return education
+}
+
+const studyTopics: StudyTopic[] = [
+  {
+    name: 'LLMs e engenharia de prompt',
+    description:
+      'Como os modelos de linguagem funcionam, onde falham e como escrever instruções que produzem saídas confiáveis.',
+  },
+  {
+    name: 'RAG e embeddings',
+    description:
+      'Busca semântica com embeddings para que o modelo responda com base em documentos e dados próprios.',
+  },
+  {
+    name: 'Agentes, tool use e MCP',
+    description:
+      'Agentes que chamam ferramentas e se conectam a sistemas reais pelo Model Context Protocol.',
+  },
+  {
+    name: 'Avaliação de sistemas com LLM (evals)',
+    description:
+      'Medir a qualidade das respostas com conjuntos de teste e métricas, do jeito que se testa qualquer software.',
+  },
+]
+
+export function getStudyTopics(): StudyTopic[] {
+  return studyTopics
+}
+
+const stackGroups: StackGroup[] = [
+  {
+    category: 'Backend',
+    items: ['C#', '.NET', 'ASP.NET Core', 'Node.js', 'NestJS', 'Clean Architecture', 'DDD'],
+  },
+  {
+    category: 'Frontend',
+    items: ['TypeScript', 'React', 'Next.js', 'Tailwind CSS'],
+  },
+  {
+    category: 'Dados e mensageria',
+    items: ['PostgreSQL', 'Redis', 'RabbitMQ'],
+  },
+  {
+    category: 'DevOps',
+    items: ['Docker', 'GitHub Actions'],
+  },
+  {
+    category: 'IA no desenvolvimento',
+    items: ['Spec-Driven Development', 'Harness engineering para agentes'],
+  },
+]
+
+export function getStackGroups(): StackGroup[] {
+  return stackGroups
 }
