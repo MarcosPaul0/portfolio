@@ -1,6 +1,6 @@
 import { GraduationCap } from 'lucide-react'
 
-import { Section } from '@/components/section'
+import { Section, SectionHeading } from '@/components/section'
 import { formatPeriod } from '@/lib/format-period'
 import { getEducation, getExperiences } from '@/services/profile'
 
@@ -9,7 +9,8 @@ export function ExperienceSection() {
   const education = getEducation()
 
   return (
-    <Section id="experiencia" eyebrow="Trajetória" title="Experiência">
+    <Section id="experiencia">
+      <SectionHeading id="experiencia" eyebrow="02 / Trajetória" title="Experiência" />
       <ol className="flex flex-col gap-10 border-l pl-6 sm:pl-8">
         {experiences.map((experience) => (
           <li key={`${experience.company}-${experience.start}`} className="relative">

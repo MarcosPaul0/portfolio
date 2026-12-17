@@ -6,8 +6,13 @@ export type Language = {
 export type Profile = {
   name: string
   headline: string
+  /** Highlighted end of the headline */
+  goal: string
+  status: string
+  facts: { label: string; value: string }[]
   location: string
   photoAlt: string
+  photoTagline: string
   about: string[]
   languages: Language[]
 }

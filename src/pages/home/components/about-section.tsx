@@ -1,13 +1,14 @@
 import { Languages } from 'lucide-react'
 
-import { Section } from '@/components/section'
+import { Section, SectionHeading } from '@/components/section'
 import { getProfile } from '@/services/profile'
 
 export function AboutSection() {
   const { about, languages } = getProfile()
 
   return (
-    <Section id="sobre" eyebrow="Sobre" title="Quem sou eu">
+    <Section id="sobre">
+      <SectionHeading id="sobre" eyebrow="01 / Sobre" title="Quem sou eu" />
       <div className="grid gap-10 md:grid-cols-3">
         <div className="flex flex-col gap-4 text-lg leading-relaxed text-pretty text-muted-foreground md:col-span-2">
           {about.map((paragraph) => (

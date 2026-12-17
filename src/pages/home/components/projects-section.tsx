@@ -1,4 +1,4 @@
-import { Section } from '@/components/section'
+import { Section, SectionHeading } from '@/components/section'
 import { getProjects } from '@/services/projects'
 import type { Project } from '@/types/project'
 
@@ -10,7 +10,8 @@ type ProjectsSectionProps = {
 
 export function ProjectsSection({ projects = getProjects() }: ProjectsSectionProps) {
   return (
-    <Section id="projetos" eyebrow="Projetos" title="O que construí">
+    <Section id="projetos">
+      <SectionHeading id="projetos" eyebrow="03 / Projetos" title="O que construí" />
       {projects.length === 0 ? (
         <p className="text-muted-foreground">Projetos em breve.</p>
       ) : (

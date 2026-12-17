@@ -1,13 +1,14 @@
 import { Sparkles } from 'lucide-react'
 
-import { Section } from '@/components/section'
+import { Section, SectionHeading } from '@/components/section'
 import { getStudyTopics } from '@/services/profile'
 
 export function StudySection() {
   const topics = getStudyTopics()
 
   return (
-    <Section id="estudos" eyebrow="Rumo a AI Engineer" title="O que estou estudando">
+    <Section id="estudos">
+      <SectionHeading id="estudos" eyebrow="04 / Rumo a AI Engineer" title="O que estou estudando" />
       <ul className="grid gap-4 sm:grid-cols-2">
         {topics.map((topic) => (
           <li key={topic.name} className="flex gap-4 rounded-xl border bg-card p-5">

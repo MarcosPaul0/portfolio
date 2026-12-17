@@ -1,5 +1,5 @@
 import { ExternalLink } from '@/components/external-link'
-import { Section } from '@/components/section'
+import { Section, SectionHeading } from '@/components/section'
 import { getContactLinks } from '@/services/profile'
 import type { ContactLink } from '@/types/profile'
 
@@ -11,7 +11,8 @@ type ContactSectionProps = {
 
 export function ContactSection({ links = getContactLinks() }: ContactSectionProps) {
   return (
-    <Section id="contato" eyebrow="Contato" title="Vamos conversar">
+    <Section id="contato" last>
+      <SectionHeading id="contato" eyebrow="06 / Contato" title="Vamos conversar" />
       <p className="max-w-2xl text-lg text-muted-foreground">
         Quer falar sobre um projeto ou uma oportunidade? Me chame por um destes
         canais.

@@ -14,11 +14,9 @@ describe('home page', () => {
     expect(
       screen.getByRole('heading', { level: 1, name: 'Marcos Paulo' }),
     ).toBeInTheDocument()
-    expect(
-      screen.getByText(
-        'Engenheiro de software full stack · .NET, Node.js e React · rumo a AI Engineer',
-      ),
-    ).toBeInTheDocument()
+    expect(document.getElementById('inicio')).toHaveTextContent(
+      'Engenheiro de software full stack · .NET, Node.js e React · rumo a AI Engineer',
+    )
   })
 
   it('HERO-03 shows the photo imported from src/assets with its alt text', () => {
@@ -26,6 +24,28 @@ describe('home page', () => {
 
     const photo = screen.getByRole('img', { name: 'Foto de Marcos Paulo' })
     expect(photo.getAttribute('src')).toMatch(/src\/assets\/marcos-paulo\.jpg$/)
+  })
+
+  it('HERO-04 shows the status, the call to the projects and the three facts', () => {
+    renderApp('/')
+    const hero = document.getElementById('inicio')!
+
+    expect(within(hero).getByText('Em transição para AI Engineer')).toBeInTheDocument()
+    expect(within(hero).getByRole('link', { name: 'Ver projetos' })).toHaveAttribute('href', '#projetos')
+    expect(within(hero).getAllByRole('term').map((dt) => [dt.textContent, dt.nextElementSibling?.textContent])).toEqual([
+      ['Experiência', 'Quase 5 anos'],
+      ['Hoje', 'HVEX · setor de energia'],
+      ['Base', 'Itajubá, MG'],
+    ])
+  })
+
+  it('HERO-05 frames the photo in 4:5 with its caption', () => {
+    renderApp('/')
+    const photo = screen.getByRole('img', { name: 'Foto de Marcos Paulo' })
+
+    expect(photo).toHaveClass('aspect-4/5', 'object-cover')
+    const caption = photo.closest('figure')!.querySelector('figcaption')!
+    expect([...caption.children].map((el) => el.textContent)).toEqual(['Itajubá, MG', 'Full stack · IA'])
   })
 
   it('PAGE-04 renders none of the old template placeholder texts', () => {
@@ -82,6 +102,16 @@ describe('links and footer', () => {
     expect(screen.getByRole('contentinfo')).toHaveTextContent(
       `© ${new Date().getFullYear()} Marcos Paulo`,
     )
+  })
+})
+
+describe('back to top', () => {
+  it('FOOT-02 the footer links back to the top', () => {
+    renderApp('/')
+
+    expect(
+      within(screen.getByRole('contentinfo')).getByRole('link', { name: 'Voltar ao topo ↑' }),
+    ).toHaveAttribute('href', '#inicio')
   })
 })
 

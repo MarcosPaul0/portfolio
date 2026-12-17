@@ -10,10 +10,17 @@ import type {
 
 const profile: Profile = {
   name: 'Marcos Paulo',
-  headline:
-    'Engenheiro de software full stack · .NET, Node.js e React · rumo a AI Engineer',
+  headline: 'Engenheiro de software full stack · .NET, Node.js e React ·',
+  goal: 'rumo a AI Engineer',
+  status: 'Em transição para AI Engineer',
+  facts: [
+    { label: 'Experiência', value: 'Quase 5 anos' },
+    { label: 'Hoje', value: 'HVEX · setor de energia' },
+    { label: 'Base', value: 'Itajubá, MG' },
+  ],
   location: 'Itajubá, MG',
   photoAlt: 'Foto de Marcos Paulo',
+  photoTagline: 'Full stack · IA',
   about: [
     'Sou engenheiro de software full stack com quase 5 anos de experiência. Hoje, na HVEX, desenvolvo sistemas para o setor de energia e participo dos projetos de ponta a ponta, da modelagem de dados ao deploy.',
     'No backend trabalho com .NET (C#) e Node.js, aplicando Clean Architecture e DDD; no frontend, com React e Next.js. Sou formado em Sistemas de Informação pela Universidade Federal de Itajubá.',

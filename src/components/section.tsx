@@ -1,35 +1,49 @@
 import type { ReactNode } from 'react'
 
-import { cn } from '@/lib/utils'
+type SectionHeadingProps = {
+  id: string
+  /** "01 / Sobre" */
+  eyebrow: string
+  title: ReactNode
+  large?: boolean
+}
+
+export function SectionHeading({ id, eyebrow, title, large }: SectionHeadingProps) {
+  return (
+    <header className="flex flex-col gap-4">
+      <p className="font-mono text-label text-primary">{eyebrow}</p>
+      <h2
+        id={`${id}-title`}
+        className={
+          large
+            ? 'text-closing leading-none font-semibold tracking-closing'
+            : 'text-title leading-title font-semibold tracking-title wide:text-title-wide'
+        }
+      >
+        {title}
+      </h2>
+    </header>
+  )
+}
 
 type SectionProps = {
   id: string
-  title: string
-  eyebrow?: string
+  /** The last section has no divider below it */
+  last?: boolean
   children: ReactNode
-  className?: string
 }
 
-/** Shared shell of every page section: anchor id, rhythm and heading scale. */
-export function Section({ id, title, eyebrow, children, className }: SectionProps) {
+/** Shared shell of every section below the hero: anchor id, width and rhythm. */
+export function Section({ id, last, children }: SectionProps) {
   return (
-    <section
-      id={id}
-      aria-labelledby={`${id}-title`}
-      className={cn('flex flex-col gap-8 border-t py-16 sm:py-20', className)}
-    >
-      <header className="flex flex-col gap-2">
-        {eyebrow && (
-          <p className="font-mono text-sm text-primary">{eyebrow}</p>
-        )}
-        <h2
-          id={`${id}-title`}
-          className="font-heading text-3xl font-semibold tracking-tight sm:text-4xl"
-        >
-          {title}
-        </h2>
-      </header>
-      {children}
-    </section>
+    <div className="mx-auto w-full max-w-page px-6">
+      <section
+        id={id}
+        aria-labelledby={`${id}-title`}
+        className={last ? 'pt-28 pb-30' : 'border-b py-28'}
+      >
+        {children}
+      </section>
+    </div>
   )
 }

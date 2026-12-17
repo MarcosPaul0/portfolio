@@ -2,6 +2,8 @@ import { readdirSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 
+import { buttonVariants } from '@/components/ui/button'
+
 const srcDir = path.resolve(__dirname)
 const css = readFileSync(path.join(srcDir, 'index.css'), 'utf8')
 
@@ -70,6 +72,57 @@ describe('design tokens', () => {
     expect(brand).toMatch(/^oklch\(/)
     const others = [...tokens].filter(([name]) => name !== '--brand')
     expect(others.filter(([, value]) => value === brand)).toEqual([])
+  })
+})
+
+describe('motion tokens', () => {
+  it('VIS-03 defines the durations, the easings and the mono font', () => {
+    for (const [name, value] of [
+      ['--dur-instant', '100ms'],
+      ['--dur-fast', '160ms'],
+      ['--dur-base', '240ms'],
+      ['--dur-slow', '320ms'],
+      ['--ease-out', 'cubic-bezier(0.2, 0.8, 0.2, 1)'],
+      ['--ease-in-out', 'cubic-bezier(0.65, 0, 0.35, 1)'],
+      ['--ease-pop', 'cubic-bezier(0.34, 1.4, 0.64, 1)'],
+    ]) {
+      expect(css, name).toContain(`${name}: ${value};`)
+    }
+    expect(css).toContain("--font-mono: 'Geist Mono Variable'")
+    expect(css).toContain('@import "@fontsource-variable/geist-mono";')
+  })
+
+  it('MOT-01 reduced motion cuts every animation and transition to 1ms', () => {
+    const block = css.slice(css.lastIndexOf('@media (prefers-reduced-motion: reduce)'))
+    expect(block).toMatch(/^[^{]+\{\s*\*,\s*\*::before,\s*\*::after\s*\{/)
+    expect(block).toContain('animation-duration: 1ms !important')
+    expect(block).toContain('animation-iteration-count: 1 !important')
+    expect(block).toContain('transition-duration: 1ms !important')
+  })
+
+  it('MOT-01 scale and lift only apply under motion-safe', () => {
+    const unsafe = [...componentFiles(), 'components/ui/button.tsx'].flatMap((file) =>
+      stringLiterals(readFileSync(path.join(srcDir, file), 'utf8'))
+        .flatMap((literal) => literal.split(/\s+/))
+        .filter((token) => /(^|:)(scale-|-translate-y-0\.5$)/.test(token) && !token.startsWith('motion-safe:'))
+        .map((token) => `${file}: ${token}`),
+    )
+    expect(unsafe).toEqual([])
+  })
+
+  it('MOT-02 links and buttons get a 2px brand ring, 3px away, on keyboard focus', () => {
+    expect(css).toMatch(/a,\s*button\s*\{[^}]*outline: 2px solid transparent;[^}]*\}/)
+    expect(css).toMatch(
+      /a:focus-visible,\s*button:focus-visible\s*\{\s*outline-color: var\(--brand\);\s*outline-offset: 3px;\s*\}/,
+    )
+  })
+
+  it('MOT-03 every button size offers a 44px touch area', () => {
+    expect(buttonVariants({ size: 'default' })).toContain('h-11')
+    expect(buttonVariants({ size: 'icon' })).toContain('size-11')
+    for (const size of ['sm', 'xs'] as const) {
+      expect(buttonVariants({ size })).toContain('after:h-11')
+    }
   })
 })
 

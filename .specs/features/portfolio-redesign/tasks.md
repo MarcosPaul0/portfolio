@@ -7,7 +7,7 @@
 
 ## Slices
 
-- [ ] **S1** Tokens, button, section shell, hero and footer - VIS-03, HERO-04, HERO-05, FOOT-02, MOT-01, MOT-02, MOT-03
+- [x] **S1** Tokens, button, section shell, hero and footer - VIS-03, HERO-04, HERO-05, FOOT-02, MOT-01, MOT-02, MOT-03
 - [ ] **S2** Header: links, active section, reading progress and mobile menu - NAV-02..08
 - [ ] **S3** About, experience, study and stack - ABOUT-03, EXP-04, EDU-02, STUDY-04, STACK-02
 - [ ] **S4** Projects with the featured swap - PROJ-05, PROJ-07..13
