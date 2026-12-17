@@ -2,6 +2,7 @@ import { render, screen, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 
 import { ExternalLink } from '@/components/external-link'
+import { getProfile } from '@/services/profile'
 import { renderApp } from '@/test/render-app'
 
 describe('home page', () => {
@@ -114,5 +115,27 @@ describe('contact', () => {
     expect(
       within(contact).getByRole('link', { name: 'marcosphip7@gmail.com' }),
     ).toHaveAttribute('href', 'mailto:marcosphip7@gmail.com')
+  })
+})
+
+describe('about', () => {
+  it('ABOUT-01 the about section shows 1 to 3 paragraphs of the profile text', () => {
+    renderApp('/')
+    const about = document.getElementById('sobre')!
+    const paragraphs = getProfile().about
+
+    expect(paragraphs.length).toBeGreaterThanOrEqual(1)
+    expect(paragraphs.length).toBeLessThanOrEqual(3)
+    for (const paragraph of paragraphs) {
+      expect(within(about).getByText(paragraph)).toBeInTheDocument()
+    }
+  })
+
+  it('ABOUT-02 the about section shows Portuguese native and English intermediate', () => {
+    renderApp('/')
+    const about = document.getElementById('sobre')!
+
+    expect(within(about).getByText('Português — nativo')).toBeInTheDocument()
+    expect(within(about).getByText('Inglês — intermediário')).toBeInTheDocument()
   })
 })

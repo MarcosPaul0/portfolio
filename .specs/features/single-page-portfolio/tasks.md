@@ -17,8 +17,9 @@ Before S1, outside any slice (design.md Risks, N5): append `Profile.pdf` to `.gi
   Where: `src/components/external-link.tsx`, `src/components/layout/footer.tsx`
 - [x] **S4** Contact section - CONTACT-01..03
   Where: `src/components/section.tsx`, `src/pages/home/components/contact-section.tsx`
-- [ ] **S5** About and education - ABOUT-01, ABOUT-02, EDU-01
-- [ ] **S6** Experience timeline - EXP-01..03
+- [x] **S5** About and languages - ABOUT-01, ABOUT-02
+- [ ] **S6** Experience timeline and education - EXP-01..03, EDU-01
+  (EDU-01 moved here from S5: its criterion places education inside the `experiencia` section, which S6 creates)
   Where: `src/lib/format-period.ts`, `src/pages/home/components/experience-section.tsx`
 - [ ] **S7** Projects with UniDash featured; `/projects` page removed - PROJ-01..04
   Where: `npx shadcn@latest add badge`; `src/services/projects.ts`, `src/types/project.ts`; move `project-card.tsx` to the home page; delete `src/pages/projects/`
