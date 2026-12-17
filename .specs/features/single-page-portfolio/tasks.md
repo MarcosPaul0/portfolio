@@ -11,7 +11,7 @@ Before S1, outside any slice (design.md Risks, N5): append `Profile.pdf` to `.gi
 
 - [x] **S1** Hero on the dark theme, from the profile service, with the test runner in place - HERO-01, HERO-03, DS-01, PAGE-04
   Where: `index.html`; `src/types/profile.ts`; `src/services/profile.ts`; `src/assets/marcos-paulo.jpg`; `src/pages/home/components/hero-section.tsx`; delete `skills-list.tsx`; `src/app.test.tsx`; `src/repo.test.ts`
-- [ ] **S2** Design tokens and the guards that keep them - DS-02..05
+- [x] **S2** Design tokens and the guards that keep them - DS-02..05
   Where: `src/index.css` (dark-only `:root`, `--brand`, `--header-height`, `scroll-padding-top`); `src/design-system.test.ts`
 - [ ] **S3** External links, hero social links and footer - LINK-01, HERO-02, FOOT-01
   Where: `src/components/external-link.tsx`, `src/components/layout/footer.tsx`
