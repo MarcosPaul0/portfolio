@@ -1,6 +1,6 @@
 # single-page-portfolio proofs
 
-**HEAD**: 860e15b
+**HEAD**: d45e600
 **Tree**: clean
 **Shell**: /usr/bin/bash -o pipefail
 **Result**: 38 pass, 0 fail
@@ -51,17 +51,17 @@
 `Run all` - exit 0
 
 ```
- ✓ src/app.test.tsx > study and stack > STACK-01 the stack section groups technologies under each category name 17ms
+ ✓ src/app.test.tsx > study and stack > STACK-01 the stack section groups technologies under each category name 18ms
  ✓ src/app.test.tsx > page structure and navigation > PAGE-01 renders the sections in order: inicio, sobre, experiencia, projetos, estudos, stack, contato 12ms
- ✓ src/app.test.tsx > page structure and navigation > PAGE-02 each header menu item points at the section with that id 15ms
- ✓ src/app.test.tsx > page structure and navigation > PAGE-02 arriving with a hash scrolls that section into view 16ms
- ✓ src/app.test.tsx > page structure and navigation > PAGE-03 the /projects redirect lands scrolled on the projetos section 12ms
- ✓ src/app.test.tsx > page structure and navigation > NAV-01 below 640px the items hide behind "Abrir menu"; opening shows them and using one closes it 52ms
+ ✓ src/app.test.tsx > page structure and navigation > PAGE-02 each header menu item points at the section with that id 14ms
+ ✓ src/app.test.tsx > page structure and navigation > PAGE-02 arriving with a hash scrolls that section into view 13ms
+ ✓ src/app.test.tsx > page structure and navigation > PAGE-03 the /projects redirect lands scrolled on the projetos section 15ms
+ ✓ src/app.test.tsx > page structure and navigation > NAV-01 below 640px the items hide behind "Abrir menu"; opening shows them and using one closes it 60ms
 
  Test Files  7 passed (7)
       Tests  48 passed (48)
-   Start at  22:17:45
-   Duration  1.89s (environment 66%, setup 13%, tests 11%, import 8%, transform 2%, worker 1%)
+   Start at  22:17:57
+   Duration  2.03s (environment 70%, setup 11%, tests 10%, import 7%, transform 2%)
 
 (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
   - `__dirname` (vite.config.ts:11:25). Use `import.meta.dirname` instead
