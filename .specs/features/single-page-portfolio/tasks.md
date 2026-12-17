@@ -27,7 +27,7 @@ Before S1, outside any slice (design.md Risks, N5): append `Profile.pdf` to `.gi
 - [x] **S8** Study and stack sections - STUDY-01..03, STACK-01
 - [x] **S9** Page order, anchor navigation, mobile menu and scroll to the hash - PAGE-01, PAGE-02, NAV-01
   Where: `src/components/layout/header.tsx`, `src/pages/home/hooks/use-scroll-to-hash.ts`, `src/routes.tsx`
-- [ ] **S10** LinkedIn copy and the repository guard - DOC-01, REPO-01
+- [x] **S10** LinkedIn copy and the repository guard - DOC-01, REPO-01
   Where: `docs/linkedin.md`, `src/repo.test.ts`
 
 ## Checks
