@@ -12,7 +12,7 @@
 - [x] **S3** About, experience, study and stack - ABOUT-03, EXP-04, EDU-02, STUDY-04, STACK-02
 - [x] **S4** Projects with the featured swap - PROJ-05, PROJ-07..13
 - [x] **S5** Video previews with mocks - MEDIA-01..07
-- [ ] **S6** Contact with the copy button; whole page held to the captures - CONTACT-04..07, VIS-01, VIS-02
+- [x] **S6** Contact with the copy button; whole page held to the captures - CONTACT-04..07, VIS-01, VIS-02
 - [ ] **S7** README, LICENSE and GitHub guide - REPO-02, REPO-03, DOC-02
 
 ## Checks

@@ -90,6 +90,27 @@
             background-position: -200% 0;
         }
     }
+    --animate-wait: wait 700ms linear infinite;
+    @keyframes wait {
+        to {
+            transform: rotate(360deg);
+        }
+    }
+    --animate-shake: shake var(--dur-slow) var(--ease-in-out);
+    @keyframes shake {
+        0%,
+        100% {
+            transform: translateX(0);
+        }
+        20%,
+        60% {
+            transform: translateX(-4px);
+        }
+        40%,
+        80% {
+            transform: translateX(4px);
+        }
+    }
     --animate-swap-in: swap-in var(--dur-base) var(--ease-out);
     @keyframes swap-in {
         from {
@@ -275,6 +296,27 @@
   background: linear-gradient(90deg, var(--muted) 0%, var(--shine) 50%, var(--muted) 100%);
   background-size: 200% 100%;
   animation: var(--animate-shimmer);
+}
+
+/* Success check: pops in while its stroke is drawn. */
+@utility icon-draw {
+  animation: pop var(--dur-base) var(--ease-pop);
+  & path {
+    stroke-dasharray: 24;
+    animation: draw var(--dur-base) var(--ease-out);
+  }
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.8);
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 24;
+  }
 }
 
 @utility bg-hero-grid {
