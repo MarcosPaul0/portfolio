@@ -5,12 +5,12 @@
 **Run all**: `npx vitest run --reporter=verbose`
 **Build**: `npm run build; npm run lint; npx vitest run`
 
-Before S1, outside any slice (design.md Risks, N5): append `Profile.pdf` to `.gitignore`, `git init -b main`, confirm `!! Profile.pdf` in `git status --ignored --porcelain`, baseline commit of the existing project, branch `feat/single-page-portfolio`.
+Before S1, outside any slice (design.md Risks, N5): append `Profile.pdf` to `.gitignore`, `git init -b main`, confirm `!! Profile.pdf` in `git status --ignored --porcelain`, baseline commit of the existing project, branch `feat/single-page-portfolio`, then one `chore` commit adding the test runner (Vitest 5, jsdom, Testing Library, `vite.config.ts` `test` block, `src/test/setup.ts`, `node` types) so the `**Build**:` line runs green before S1.
 
 ## Slices
 
 - [ ] **S1** Hero on the dark theme, from the profile service, with the test runner in place - HERO-01, HERO-03, DS-01, PAGE-04
-  Where: Vitest 5 + jsdom + Testing Library in `package.json`, `vite.config.ts`, `src/test/setup.ts`, `tsconfig.app.json` types; `index.html`; `src/types/profile.ts`; `src/services/profile.ts`; `src/assets/marcos-paulo.jpg`; `src/pages/home/components/hero-section.tsx`; delete `skills-list.tsx`; `src/app.test.tsx`; `src/repo.test.ts`
+  Where: `index.html`; `src/types/profile.ts`; `src/services/profile.ts`; `src/assets/marcos-paulo.jpg`; `src/pages/home/components/hero-section.tsx`; delete `skills-list.tsx`; `src/app.test.tsx`; `src/repo.test.ts`
 - [ ] **S2** Design tokens and the guards that keep them - DS-02..05
   Where: `src/index.css` (dark-only `:root`, `--brand`, `--header-height`, `scroll-padding-top`); `src/design-system.test.ts`
 - [ ] **S3** External links, hero social links and footer - LINK-01, HERO-02, FOOT-01
