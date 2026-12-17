@@ -1,64 +1,120 @@
-import { Menu, X } from 'lucide-react'
-import { useState } from 'react'
+import { Menu } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
 
-import { Button } from '@/components/ui/button'
+import { Button, buttonVariants } from '@/components/ui/button'
+import { useActiveSection } from '@/hooks/use-active-section'
+import { useReadingProgress } from '@/hooks/use-reading-progress'
 import { cn } from '@/lib/utils'
-import { getProfile, navItems } from '@/services/profile'
+import { contactCta, getProfile, navItems } from '@/services/profile'
 
-const itemClass =
-  'rounded-md text-muted-foreground transition-colors hover:text-primary focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none'
+const sectionIds = [...navItems, contactCta].map((item) => item.href.slice(1))
+
+const navLinkClass =
+  'relative text-muted-foreground transition-control hover:text-foreground after:absolute after:inset-x-0 after:-bottom-1.5 after:h-px after:origin-left after:scale-x-0 after:bg-primary after:transition-transform after:duration-200 hover:after:scale-x-100 aria-current:after:scale-x-100'
 
 export function Header() {
   const [open, setOpen] = useState(false)
+  const toggleRef = useRef<HTMLButtonElement>(null)
+  const menuRef = useRef<HTMLElement>(null)
+  const progressRef = useReadingProgress<HTMLDivElement>()
+  const activeSection = useActiveSection(sectionIds)
+  const current = (href: string) => (href === `#${activeSection}` ? true : undefined)
+
+  useEffect(() => {
+    if (!open) return
+    menuRef.current?.querySelector('a')?.focus({ preventScroll: true })
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return
+      setOpen(false)
+      toggleRef.current?.focus({ preventScroll: true })
+    }
+    document.addEventListener('keydown', closeOnEscape)
+    return () => document.removeEventListener('keydown', closeOnEscape)
+  }, [open])
 
   return (
-    <header className="sticky top-0 z-50 border-b bg-background/80 backdrop-blur">
-      <div className="mx-auto flex h-(--header-height) max-w-5xl items-center justify-between px-6">
-        <a href="#inicio" className="font-semibold tracking-tight">
-          {getProfile().name}
-          <span className="text-primary">.</span>
+    <header className="sticky top-0 z-50 border-b bg-background/80 backdrop-blur-md">
+      <div className="mx-auto flex h-(--header-height) max-w-page items-center justify-between gap-6 px-6">
+        <a
+          href="#inicio"
+          className="flex items-center gap-2.5 text-brand font-semibold tracking-near"
+        >
+          <span
+            aria-hidden="true"
+            className="inline-flex size-7.5 items-center justify-center rounded-item border border-input font-mono text-xs text-primary"
+          >
+            MP
+          </span>
+          <span>
+            {getProfile().name}
+            <span aria-hidden="true" className="text-primary">
+              .
+            </span>
+          </span>
         </a>
 
-        <nav aria-label="Seções" className="hidden gap-6 text-sm sm:flex">
+        <nav aria-label="Principal" className="hidden items-center gap-7 text-sm wide:flex">
           {navItems.map((item) => (
-            <a key={item.href} href={item.href} className={itemClass}>
+            <a
+              key={item.href}
+              href={item.href}
+              aria-current={current(item.href)}
+              className={navLinkClass}
+            >
               {item.label}
             </a>
           ))}
+          <a
+            href={contactCta.href}
+            aria-current={current(contactCta.href)}
+            className={buttonVariants({ size: 'xs' })}
+          >
+            {contactCta.label}
+          </a>
         </nav>
 
         <Button
-          variant="ghost"
+          ref={toggleRef}
+          variant="outline"
           size="icon"
-          className="sm:hidden"
+          className="wide:hidden"
           aria-label={open ? 'Fechar menu' : 'Abrir menu'}
           aria-expanded={open}
           aria-controls="menu-mobile"
           onClick={() => setOpen((value) => !value)}
         >
-          {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+          <Menu aria-hidden="true" className="size-5" />
         </Button>
       </div>
 
+      <div
+        ref={progressRef}
+        aria-hidden="true"
+        data-testid="reading-progress"
+        className="h-0.5 origin-left bg-primary"
+      />
+
       {open && (
         <nav
+          ref={menuRef}
           id="menu-mobile"
-          aria-label="Seções (menu)"
-          className="border-t bg-background px-6 py-4 sm:hidden"
+          aria-label="Menu móvel"
+          className="flex animate-menu-in flex-col border-t px-6 pt-2 pb-4 text-base wide:hidden"
         >
-          <ul className="flex flex-col gap-1">
-            {navItems.map((item) => (
-              <li key={item.href}>
-                <a
-                  href={item.href}
-                  className={cn(itemClass, 'block py-2 text-base')}
-                  onClick={() => setOpen(false)}
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))}
-          </ul>
+          {[...navItems, contactCta].map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              aria-current={current(item.href)}
+              className={cn(
+                'py-3 text-muted-foreground transition-control hover:text-foreground',
+                item === contactCta && 'text-primary',
+              )}
+              onClick={() => setOpen(false)}
+            >
+              {item.label}
+            </a>
+          ))}
         </nav>
       )}
     </header>

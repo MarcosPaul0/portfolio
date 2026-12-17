@@ -152,5 +152,6 @@ export const navItems: NavItem[] = [
   { href: '#projetos', label: 'Projetos' },
   { href: '#estudos', label: 'Estudos' },
   { href: '#stack', label: 'Stack' },
-  { href: '#contato', label: 'Contato' },
 ]
+
+export const contactCta: NavItem = { href: '#contato', label: 'Fale comigo' }

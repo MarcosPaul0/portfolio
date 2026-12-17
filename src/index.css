@@ -77,6 +77,16 @@
     --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
     --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
     --ease-pop: cubic-bezier(0.34, 1.4, 0.64, 1);
+
+    --default-transition-timing-function: var(--ease-out);
+
+    --animate-menu-in: menu-in var(--dur-base) var(--ease-out);
+    @keyframes menu-in {
+        from {
+            opacity: 0;
+            transform: translateY(-4px);
+        }
+    }
 }
 
 @theme inline {
@@ -180,6 +190,9 @@
     @apply bg-background text-foreground antialiased;
   }
 }
+
+/* Tailwind only maps aria-current="page"; the header marks sections with "true". */
+@custom-variant aria-current (&[aria-current="true"]);
 
 /* Colors, position and focus ring of anything the visitor can act on. */
 @utility transition-control {

@@ -1,9 +1,10 @@
-import { render, screen, within } from '@testing-library/react'
+import { act, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 
 import { ExternalLink } from '@/components/external-link'
 import { getProfile, getStackGroups, getStudyTopics } from '@/services/profile'
+import { intersect } from '@/test/intersection'
 import { phonePattern } from '@/test/private-data'
 import { renderApp } from '@/test/render-app'
 
@@ -288,7 +289,7 @@ describe('page structure and navigation', () => {
 
   it('PAGE-02 each header menu item points at the section with that id', () => {
     renderApp('/')
-    const nav = screen.getByRole('navigation', { name: 'Seções' })
+    const nav = screen.getByRole('navigation', { name: 'Principal' })
     const hrefs = within(nav).getAllByRole('link').map((a) => a.getAttribute('href'))
 
     expect(hrefs).toEqual(['#sobre', '#experiencia', '#projetos', '#estudos', '#stack', '#contato'])
@@ -325,26 +326,100 @@ describe('page structure and navigation', () => {
     }
   })
 
-  it('NAV-01 below 640px the items hide behind "Abrir menu"; opening shows them and using one closes it', async () => {
+  it('NAV-02 the header shows the section links and the "Fale comigo" button', () => {
+    renderApp('/')
+    const nav = screen.getByRole('navigation', { name: 'Principal' })
+
+    expect(within(nav).getAllByRole('link').map((a) => [a.textContent, a.getAttribute('href')])).toEqual([
+      ['Sobre', '#sobre'],
+      ['Experiência', '#experiencia'],
+      ['Projetos', '#projetos'],
+      ['Estudos', '#estudos'],
+      ['Stack', '#stack'],
+      ['Fale comigo', '#contato'],
+    ])
+    expect(within(nav).getByRole('link', { name: 'Fale comigo' })).toHaveClass('bg-primary')
+  })
+
+  it('NAV-03 up to 900px the items hide behind "Abrir menu"', () => {
+    renderApp('/')
+
+    // Width is handled by CSS: the `wide` breakpoint starts at 901px.
+    expect(screen.getByRole('navigation', { name: 'Principal' })).toHaveClass('hidden', 'wide:flex')
+    const toggle = screen.getByRole('button', { name: 'Abrir menu' })
+    expect(toggle).toHaveClass('wide:hidden')
+    expect(toggle).toHaveAttribute('aria-expanded', 'false')
+    expect(screen.queryByRole('navigation', { name: 'Menu móvel' })).not.toBeInTheDocument()
+  })
+
+  it('NAV-04 "Abrir menu" shows every item and focuses the first one', async () => {
     const user = userEvent.setup()
     renderApp('/')
 
-    // Width is handled by CSS: desktop nav hidden below sm, toggle hidden from sm.
-    expect(screen.getByRole('navigation', { name: 'Seções' })).toHaveClass('hidden', 'sm:flex')
-    const toggle = screen.getByRole('button', { name: 'Abrir menu' })
-    expect(toggle).toHaveClass('sm:hidden')
-    expect(toggle).toHaveAttribute('aria-expanded', 'false')
-    expect(screen.queryByRole('navigation', { name: 'Seções (menu)' })).not.toBeInTheDocument()
-
-    await user.click(toggle)
-    const menu = screen.getByRole('navigation', { name: 'Seções (menu)' })
+    await user.click(screen.getByRole('button', { name: 'Abrir menu' }))
+    const menu = screen.getByRole('navigation', { name: 'Menu móvel' })
     expect(screen.getByRole('button', { name: 'Fechar menu' })).toHaveAttribute('aria-expanded', 'true')
     expect(within(menu).getAllByRole('link').map((a) => a.textContent)).toEqual([
-      'Sobre', 'Experiência', 'Projetos', 'Estudos', 'Stack', 'Contato',
+      'Sobre', 'Experiência', 'Projetos', 'Estudos', 'Stack', 'Fale comigo',
     ])
+    expect(within(menu).getByRole('link', { name: 'Sobre' })).toHaveFocus()
+  })
 
+  it('NAV-05 Esc closes the menu and gives the focus back to the button', async () => {
+    const user = userEvent.setup()
+    renderApp('/')
+
+    await user.click(screen.getByRole('button', { name: 'Abrir menu' }))
+    await user.keyboard('{Escape}')
+    expect(screen.queryByRole('navigation', { name: 'Menu móvel' })).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Abrir menu' })).toHaveFocus()
+  })
+
+  it('NAV-06 using an item closes the menu', async () => {
+    const user = userEvent.setup()
+    renderApp('/')
+
+    await user.click(screen.getByRole('button', { name: 'Abrir menu' }))
+    const menu = screen.getByRole('navigation', { name: 'Menu móvel' })
     await user.click(within(menu).getByRole('link', { name: 'Projetos' }))
-    expect(screen.queryByRole('navigation', { name: 'Seções (menu)' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('navigation', { name: 'Menu móvel' })).not.toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Abrir menu' })).toHaveAttribute('aria-expanded', 'false')
+  })
+
+  it('NAV-07 marks the link of the section on the reading line, and only that one', () => {
+    renderApp('/')
+    const nav = screen.getByRole('navigation', { name: 'Principal' })
+    const current = () => nav.querySelector('[aria-current="true"]')?.textContent
+    const section = (id: string) => document.getElementById(id)!
+
+    expect(current()).toBeUndefined()
+    act(() => intersect(section('sobre'), true))
+    expect(current()).toBe('Sobre')
+    act(() => intersect(section('experiencia'), true))
+    act(() => intersect(section('sobre'), false))
+    expect(current()).toBe('Experiência')
+    expect(nav.querySelectorAll('[aria-current]')).toHaveLength(1)
+    act(() => intersect(section('experiencia'), false))
+    expect(current()).toBeUndefined()
+  })
+
+  it('NAV-08 the reading line scales from 0 to 1 with the scroll', () => {
+    const root = document.documentElement
+    Object.defineProperty(root, 'scrollHeight', { configurable: true, value: window.innerHeight + 1000 })
+    const scrollTo = (y: number) => {
+      Object.defineProperty(window, 'scrollY', { configurable: true, value: y })
+      window.dispatchEvent(new Event('scroll'))
+      return screen.getByTestId('reading-progress').style.transform
+    }
+    try {
+      renderApp('/')
+      expect(scrollTo(0)).toBe('scaleX(0)')
+      expect(scrollTo(250)).toBe('scaleX(0.25)')
+      expect(scrollTo(1000)).toBe('scaleX(1)')
+      expect(scrollTo(1200)).toBe('scaleX(1)')
+    } finally {
+      Reflect.deleteProperty(root, 'scrollHeight')
+      Object.defineProperty(window, 'scrollY', { configurable: true, value: 0 })
+    }
   })
 })
