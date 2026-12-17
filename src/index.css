@@ -41,7 +41,7 @@
     --text-title-wide: 2.75rem;
     --text-hero: 3.25rem;
     --text-hero-snug: 4rem;
-    --text-closing: 4.5rem;
+    --text-closing: min(4.5rem, 19.2vw); /* 72px from 375px up */
     --text-hero-wide: 6rem;
 
     --leading-hero: 0.95;
