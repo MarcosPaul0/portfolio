@@ -81,3 +81,38 @@ describe('links and footer', () => {
     )
   })
 })
+
+describe('contact', () => {
+  it('CONTACT-01 the contact section links each contact channel with a visible label', () => {
+    renderApp('/')
+    const contact = document.getElementById('contato')!
+
+    expect(within(contact).getByRole('link', { name: 'LinkedIn' })).toHaveAttribute(
+      'href',
+      'https://www.linkedin.com/in/marcospaul0/',
+    )
+    expect(within(contact).getByRole('link', { name: 'GitHub' })).toHaveAttribute(
+      'href',
+      'https://github.com/MarcosPaul0',
+    )
+    expect(within(contact).getAllByRole('link')).toHaveLength(3)
+  })
+
+  it('CONTACT-02 the page never contains the phone number from Profile.pdf', () => {
+    const { container } = renderApp('/')
+    const phone = /3\D*5\D*9\D*9\D*7\D*7\D*1\D*3\D*3\D*7\D*5/
+    const hrefs = [...container.querySelectorAll('a')].map((a) => a.getAttribute('href') ?? '')
+
+    expect(container.textContent).not.toMatch(phone)
+    expect(hrefs.filter((href) => phone.test(href))).toEqual([])
+  })
+
+  it('CONTACT-03 the contact section links the e-mail with a mailto link', () => {
+    renderApp('/')
+    const contact = document.getElementById('contato')!
+
+    expect(
+      within(contact).getByRole('link', { name: 'marcosphip7@gmail.com' }),
+    ).toHaveAttribute('href', 'mailto:marcosphip7@gmail.com')
+  })
+})

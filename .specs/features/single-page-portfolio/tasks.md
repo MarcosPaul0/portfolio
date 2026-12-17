@@ -15,7 +15,7 @@ Before S1, outside any slice (design.md Risks, N5): append `Profile.pdf` to `.gi
   Where: `src/index.css` (dark-only `:root`, `--brand`, `--header-height`, `scroll-padding-top`); `src/design-system.test.ts`
 - [x] **S3** External links, hero social links and footer - LINK-01, HERO-02, FOOT-01
   Where: `src/components/external-link.tsx`, `src/components/layout/footer.tsx`
-- [ ] **S4** Contact section - CONTACT-01..03
+- [x] **S4** Contact section - CONTACT-01..03
   Where: `src/components/section.tsx`, `src/pages/home/components/contact-section.tsx`
 - [ ] **S5** About and education - ABOUT-01, ABOUT-02, EDU-01
 - [ ] **S6** Experience timeline - EXP-01..03
