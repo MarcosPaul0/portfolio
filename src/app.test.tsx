@@ -176,3 +176,13 @@ describe('experience', () => {
     ).toBeInTheDocument()
   })
 })
+
+describe('routes', () => {
+  it('PAGE-03 /projects redirects to / with the #projetos hash', async () => {
+    const { router } = renderApp('/projects')
+
+    expect(router.state.location.pathname).toBe('/')
+    expect(router.state.location.hash).toBe('#projetos')
+    expect(await screen.findByRole('heading', { level: 2, name: 'O que construí' })).toBeInTheDocument()
+  })
+})
