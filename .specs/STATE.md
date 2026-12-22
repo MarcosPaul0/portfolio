@@ -12,6 +12,23 @@
 - **Reason**: There is no backend. Folder rule 5 puts data in services, and the rules stay reachable by unit tests.
 - **Status**: active
 
+### AD-003
+- **Decision**: Motion uses only the four duration and three easing tokens in `src/index.css`, through CSS and the View Transitions API. Every animation answers an action or shows a state; no animation library, no scroll reveal.
+- **Reason**: The user's motion system (`portfolio-redesign/source/Microinteracoes.dc.html`) binds all components.
+- **Exception**: the study cards fade in on scroll (`blur-fade`), asked by the user on 2026-12-17 (portfolio-redesign Q6). It is CSS plus `useInView`, with no animation library.
+- **Exception**: the hero grid sways all the time and moves away from the mouse (`HeroGrid`), asked by the user on 2026-12-22 (hero-grid-sway Q2, Q5: "com reação ao mouse", "segue a recomendação"). It is a canvas, with no animation library, and stops with reduced motion or off screen.
+- **Trade-off**: Complex choreography would need a new decision.
+- **Scope**: every component
+- **Date**: 2026-12-17
+- **Status**: active
+
+### AD-004 (active)
+- **Decision**: The about section has no language card. It shows the statement at full width and the other two texts side by side, titled "O que eu trago" and "Para onde vou".
+- **Reason**: The user asked on 2026-12-22: "agora remova o card de idiomas e melhore essa sessão". The layout and the titles were delegated.
+- **Scope**: `sobre` section; departs from the redesign captures
+- **Date**: 2026-12-22
+- **Status**: active
+
 ## Testing
 
 > From `package.json` and `vite.config.ts`. Vitest was chosen and approved by the user in single-page-portfolio Q8 (2026-12-16). There was no test runner before.
@@ -25,4 +42,12 @@
 
 ## Handoff
 
-Feature `single-page-portfolio`: spec approved 2026-12-16; design written, cold review dispatched.
+- **Feature**: `.specs/features/portfolio-redesign`
+- **Phase / Slice**: Execute, after S8 - verification
+- **Completed**: S1 to S8; every requirement test and the build pass
+- **In-progress**: none
+- **Next step**: ask the user to accept the `differs` rows of `screens.md`, quote the answer in the Finding cells, then rerun `check_proofs.py` and `validate_verification.py`
+- **Blockers**: that answer; an independent Verifier runs only if the user asks for a sub-agent
+- **Uncommitted files**: none
+- **Branch**: `feat/single-page-portfolio`, not pushed (no remote). The phone number is in local git history (commits before 860e15b) - rewrite before any push if the user agrees.
+- **Also done**: `.specs/features/hero-grid-sway` (2026-12-22), built and self-verified; nothing pending

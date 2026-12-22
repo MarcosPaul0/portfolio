@@ -2,25 +2,137 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 @import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+
+/*
+ * Design system — the only file allowed to hold color literals (AD-001).
+ * To change the accent color of the whole site, change --brand.
+ */
 
 @custom-variant dark (&:is(.dark *));
 
+/* Scale of the redesign: widths, type, radii and motion easing. */
+@theme static {
+    --breakpoint-snug: 35.0625rem; /* 561px */
+    --breakpoint-wide: 56.3125rem; /* 901px */
+
+    --container-page: 75rem;
+
+    --text-micro: 0.625rem;
+    --text-tag: 0.6875rem;
+    --text-xs: 0.75rem;
+    --text-xs--line-height: normal;
+    --text-label: 0.8125rem;
+    --text-sm: 0.875rem;
+    --text-sm--line-height: normal;
+    --text-ui: 0.9375rem;
+    --text-base: 1rem;
+    --text-base--line-height: normal;
+    --text-logo: 1.0625rem;
+    --text-lg: 1.125rem;
+    --text-lg--line-height: normal;
+    --text-lede: 1.1875rem;
+    --text-xl: 1.25rem;
+    --text-xl--line-height: normal;
+    --text-subhead: 1.375rem;
+    --text-statement: 1.625rem;
+    --text-address: min(1.625rem, 6vw); /* the e-mail stays on one line from 320px up */
+    --text-title: 2.125rem;
+    --text-feature: 2.25rem;
+    --text-title-wide: 2.75rem;
+    --text-hero: 3.25rem;
+    --text-hero-snug: 4rem;
+    --text-closing: min(4.5rem, 19.2vw); /* 72px from 375px up */
+    --text-hero-wide: 6rem;
+
+    --leading-hero: 0.95;
+    --leading-title: 1.05;
+    --leading-feature: 1.1;
+    --leading-tile: 1.2;
+    --leading-topic: 1.3;
+    --leading-statement: 1.4;
+    --leading-lede: 1.45;
+    --leading-note: 1.55;
+    --leading-intro: 1.6;
+    --leading-copy: 1.65;
+    --leading-body: 1.7;
+
+    --tracking-hero: -0.045em;
+    --tracking-closing: -0.04em;
+    --tracking-title: -0.03em;
+    --tracking-feature: -0.025em;
+    --tracking-tile: -0.015em;
+    --tracking-near: -0.01em;
+    --tracking-caps: 0.08em;
+
+    --radius-chip: 0.375rem;
+    --radius-item: 0.5rem;
+    --radius-control: 0.625rem;
+    --radius-panel: 0.75rem;
+    --radius-frame: 0.875rem;
+    --radius-tile: 1rem;
+    --radius-portrait: 1.125rem;
+    --radius-sheet: 1.25rem;
+    --radius-project: 1.375rem;
+
+    --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+    --ease-pop: cubic-bezier(0.34, 1.4, 0.64, 1);
+
+    --default-transition-timing-function: var(--ease-out);
+
+    --animate-menu-in: menu-in var(--dur-base) var(--ease-out);
+    --animate-shimmer: shimmer 1200ms linear infinite;
+    @keyframes shimmer {
+        from {
+            background-position: 200% 0;
+        }
+        to {
+            background-position: -200% 0;
+        }
+    }
+    --animate-wait: wait 700ms linear infinite;
+    @keyframes wait {
+        to {
+            transform: rotate(360deg);
+        }
+    }
+    --animate-shake: shake var(--dur-slow) var(--ease-in-out);
+    @keyframes shake {
+        0%,
+        100% {
+            transform: translateX(0);
+        }
+        20%,
+        60% {
+            transform: translateX(-4px);
+        }
+        40%,
+        80% {
+            transform: translateX(4px);
+        }
+    }
+    --animate-swap-in: swap-in var(--dur-base) var(--ease-out);
+    @keyframes swap-in {
+        from {
+            opacity: 0.4;
+            transform: scale(0.985);
+        }
+    }
+    @keyframes menu-in {
+        from {
+            opacity: 0;
+            transform: translateY(-4px);
+        }
+    }
+}
+
 @theme inline {
+    --font-mono: 'Geist Mono Variable', ui-monospace, monospace;
     --font-heading: var(--font-sans);
     --font-sans: 'Geist Variable', sans-serif;
-    --color-sidebar-ring: var(--sidebar-ring);
-    --color-sidebar-border: var(--sidebar-border);
-    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-    --color-sidebar-accent: var(--sidebar-accent);
-    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-    --color-sidebar-primary: var(--sidebar-primary);
-    --color-sidebar-foreground: var(--sidebar-foreground);
-    --color-sidebar: var(--sidebar);
-    --color-chart-5: var(--chart-5);
-    --color-chart-4: var(--chart-4);
-    --color-chart-3: var(--chart-3);
-    --color-chart-2: var(--chart-2);
-    --color-chart-1: var(--chart-1);
+    --color-brand: var(--brand);
+    --color-brand-tint: color-mix(in oklch, var(--brand) 12%, var(--card));
     --color-ring: var(--ring);
     --color-input: var(--input);
     --color-border: var(--border);
@@ -48,83 +160,222 @@
     --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/* Dark-only theme (DS-01): there is no light palette. */
 :root {
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.205 0 0);
-    --primary-foreground: oklch(0.985 0 0);
-    --secondary: oklch(0.97 0 0);
-    --secondary-foreground: oklch(0.205 0 0);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.97 0 0);
-    --accent-foreground: oklch(0.205 0 0);
-    --destructive: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: oklch(0.708 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --radius: 0.625rem;
-    --sidebar: oklch(0.985 0 0);
-    --sidebar-foreground: oklch(0.145 0 0);
-    --sidebar-primary: oklch(0.205 0 0);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.97 0 0);
-    --sidebar-accent-foreground: oklch(0.205 0 0);
-    --sidebar-border: oklch(0.922 0 0);
-    --sidebar-ring: oklch(0.708 0 0);
-}
+    --brand: #82c0cc; /* #00b4d8 #3e9dfb #afe92d */
 
-.dark {
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.205 0 0);
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.205 0 0);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.922 0 0);
-    --primary-foreground: oklch(0.205 0 0);
-    --secondary: oklch(0.269 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.269 0 0);
-    --accent-foreground: oklch(0.985 0 0);
+    --background: oklch(0.145 0.005 219);
+    --foreground: oklch(0.97 0.005 219);
+    --card: oklch(0.185 0.006 219);
+    --card-foreground: var(--foreground);
+    --popover: oklch(0.185 0.006 219);
+    --popover-foreground: var(--foreground);
+    --primary: var(--brand);
+    --primary-foreground: var(--background);
+    --secondary: oklch(0.24 0.008 219);
+    --secondary-foreground: var(--foreground);
+    --muted: oklch(0.24 0.008 219);
+    --shine: oklch(0.3 0.008 219);
+    --muted-foreground: oklch(0.72 0.01 219);
+    --accent: oklch(0.26 0.01 219);
+    --accent-foreground: var(--foreground);
     --destructive: oklch(0.704 0.191 22.216);
     --border: oklch(1 0 0 / 10%);
     --input: oklch(1 0 0 / 15%);
-    --ring: oklch(0.556 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --sidebar: oklch(0.205 0 0);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.488 0.243 264.376);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.269 0 0);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: oklch(0.556 0 0);
+    --ring: var(--brand);
+
+    --radius: 0.75rem;
+    --header-height: 4rem;
+
+    /* Motion (AD-003): nothing lasts longer than --dur-slow, except waiting loops. */
+    --dur-instant: 100ms;
+    --dur-fast: 160ms;
+    --dur-base: 240ms;
+    --dur-slow: 320ms;
+
+    /* Wait between one card of a .stagger list and the next. */
+    --stagger-step: 100ms;
+
+    --cols-hero: minmax(0, 7fr) minmax(0, 5fr);
+    --cols-row: 12.5rem minmax(0, 1fr);
+    --cols-sidebar: 3.5rem minmax(0, 1fr);
+    --cols-ranking: 1.5rem 3.5rem minmax(0, 1fr);
 }
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
-    }
-  body {
-    @apply bg-background text-foreground;
-    }
+    @apply border-border;
+  }
+  /* Keyboard focus (MOT-02): a 2px brand ring that snaps from 6px to 3px. */
+  a,
+  button {
+    border-radius: var(--radius-chip);
+    outline: 2px solid transparent;
+    outline-offset: 6px;
+    transition: outline-offset var(--dur-instant) var(--ease-out);
+  }
+  a:focus-visible,
+  button:focus-visible {
+    outline-color: var(--brand);
+    outline-offset: 3px;
+  }
   html {
     @apply font-sans;
+    line-height: normal;
+    color-scheme: dark;
+    scroll-padding-top: var(--header-height);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
     }
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+}
+
+/* The header marks the section being read with aria-current="true". */
+@custom-variant aria-current (&[aria-current="true"]);
+
+/* Colors, position and focus ring of anything the visitor can act on. */
+@utility transition-control {
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    translate var(--dur-fast) var(--ease-out),
+    scale var(--dur-fast) var(--ease-out),
+    outline-offset var(--dur-instant) var(--ease-out);
+}
+
+@utility transition-nudge {
+  transition: translate var(--dur-fast) var(--ease-out);
+}
+
+@utility transition-card {
+  transition:
+    border-color 200ms var(--ease-out),
+    translate 200ms var(--ease-out),
+    scale var(--dur-instant) var(--ease-out);
+}
+
+@utility scale-press {
+  scale: 0.985;
+}
+
+/*
+ * Fades in from a blur, once, when the element gets data-in-view (after Magic UI's Blur Fade).
+ * Printed pages and visitors who prefer reduced motion always see the content.
+ */
+@utility blur-fade {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    transition-property: opacity, filter, translate;
+    transition-duration: var(--dur-slow);
+    transition-timing-function: var(--ease-out);
+    transition-delay: calc(var(--stagger-order, 0) * var(--stagger-step));
+    &:not([data-in-view]) {
+      opacity: 0;
+      filter: blur(6px);
+      translate: 0 -6px;
+    }
+  }
+}
+
+/* Children with blur-fade appear one after the other, up to four. */
+@utility stagger {
+  @variant wide {
+    --stagger-step: 200ms; /* side by side: the last starts 600ms after the first */
+  }
+  & > :nth-child(2) {
+    --stagger-order: 1;
+  }
+  & > :nth-child(3) {
+    --stagger-order: 2;
+  }
+  & > :nth-child(4) {
+    --stagger-order: 3;
+  }
+}
+
+/* Bars of the project illustrations, in percent. */
+@utility pct-h-* {
+  height: calc(--value(integer) * 1%);
+}
+
+@utility pct-w-* {
+  width: calc(--value(integer) * 1%);
+}
+
+/* Decorative 01, 02, 03... of the ranking illustration. */
+@utility rank-list {
+  counter-reset: rank;
+}
+
+@utility rank-number {
+  &::before {
+    counter-increment: rank;
+    content: counter(rank, decimal-leading-zero);
+  }
+}
+
+/* Keeps the sticky header above the cards while they trade places. */
+@utility header-transition {
+  view-transition-name: header;
+}
+
+::view-transition-group(*) {
+  animation-duration: var(--dur-slow);
+  animation-timing-function: var(--ease-out);
+}
+
+@utility skeleton {
+  background: linear-gradient(90deg, var(--muted) 0%, var(--shine) 50%, var(--muted) 100%);
+  background-size: 200% 100%;
+  animation: var(--animate-shimmer);
+}
+
+/* Success check: pops in while its stroke is drawn. */
+@utility icon-draw {
+  animation: pop var(--dur-base) var(--ease-pop);
+  & path {
+    stroke-dasharray: 24;
+    animation: draw var(--dur-base) var(--ease-out);
+  }
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.8);
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 24;
+  }
+}
+
+/* The grid at rest. With data-swaying a canvas draws it moving (HeroGrid), under the same mask. */
+@utility bg-hero-grid {
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 70% 80% at 70% 30%, #000 10%, transparent 75%);
+  &[data-swaying] {
+    background-image: none;
+  }
+}
+
+/* Reduced motion (MOT-01): states still change, instantly and in place. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    transition-delay: 0ms !important;
+  }
 }

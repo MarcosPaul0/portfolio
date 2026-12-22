@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Marcos Paulo — Portfólio (redesign)</title>
+<link rel="stylesheet" href="./vendor/google-fonts/fonts.css">
+<script src="./vendor/open-from-disk.js" data-key="441f4632-df27-414c-b662-45cbd04b76ce" data-page="Redesign.dc.html" onerror="if(location.protocol==='file:')document.addEventListener('DOMContentLoaded',function(){document.body.textContent='This page needs the files beside it. Extract the whole .zip file first, then open the page from the extracted folder.'})"></script>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+:root{--brand:oklch(0.77 0.15 163);--background:oklch(0.145 0.005 163);--foreground:oklch(0.97 0.005 163);--card:oklch(0.185 0.006 163);--muted:oklch(0.24 0.008 163);--muted-foreground:oklch(0.72 0.01 163);--border:rgb(255 255 255 / 0.10);--input:rgb(255 255 255 / 0.15);--destructive:oklch(0.704 0.191 22.2);--mono:'Geist Mono',ui-monospace,monospace;--dur-instant:100ms;--dur-fast:160ms;--dur-base:240ms;--dur-slow:320ms;--ease-out:cubic-bezier(0.2,0.8,0.2,1);--ease-in-out:cubic-bezier(0.65,0,0.35,1);--ease-pop:cubic-bezier(0.34,1.4,0.64,1)}
+body{margin:0;background:var(--background);color:var(--foreground);font-family:'Geist',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--muted-foreground);text-decoration:none}a:hover{color:var(--foreground)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 18px;border-radius:10px;font:500 15px/1 'Geist',sans-serif;border:1px solid var(--input);background:transparent;color:var(--foreground);cursor:pointer;transition:background-color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out),transform var(--dur-fast) var(--ease-out),outline-offset var(--dur-instant) var(--ease-out);outline:2px solid transparent;outline-offset:6px}
+.btn:hover{background:var(--muted);border-color:color-mix(in oklch,var(--brand) 50%,transparent);color:var(--foreground)}
+.btn-primary{background:var(--brand);border-color:var(--brand);color:var(--background)}.btn-primary:hover{background:color-mix(in oklch,var(--brand) 88%,white);border-color:transparent;color:var(--background)}
+.btn:active{transform:translateY(1px) scale(0.97);transition-duration:var(--dur-instant)}
+.btn:focus-visible,.navlink:focus-visible,.textlink:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+.btn .ico{transition:transform var(--dur-fast) var(--ease-out)}.btn:hover .ico-r{transform:translateX(2px)}.btn:hover .ico-d{transform:translateY(2px)}.btn:hover .ico-ur,.textlink:hover .ico-ur{transform:translate(2px,-2px)}
+.btn[aria-disabled="true"]{border-style:dashed;color:var(--muted-foreground);background:transparent;cursor:not-allowed;transform:none;border-color:var(--input)}
+.tipwrap{position:relative}.tip{position:absolute;bottom:calc(100% + 8px);left:50%;translate:-50% 4px;white-space:nowrap;font-size:12px;padding:6px 10px;border-radius:8px;background:var(--muted);color:var(--foreground);border:1px solid var(--border);opacity:0;pointer-events:none;transition:opacity var(--dur-fast) var(--ease-out) 0ms,translate var(--dur-fast) var(--ease-out)}
+.tipwrap:hover .tip,.tipwrap:focus-within .tip{opacity:1;translate:-50% 0;transition-delay:300ms}
+.navlink{position:relative;color:var(--muted-foreground);border-radius:4px}.navlink:hover{color:var(--foreground)}.navlink::after{content:'';position:absolute;left:0;right:0;bottom:-6px;height:1px;background:var(--brand);transform:scaleX(0);transform-origin:left;transition:transform 200ms var(--ease-out)}.navlink:hover::after{transform:scaleX(1)}
+.proj{transition:border-color 200ms var(--ease-out),transform 200ms var(--ease-out)}.proj:hover,.proj:focus-within{border-color:color-mix(in oklch,var(--brand) 40%,transparent)!important;transform:translateY(-2px)}
+.media-inner{transition:transform var(--dur-slow) var(--ease-out)}.proj:hover .media-inner,.proj:focus-within .media-inner{transform:scale(1.03)}
+.bento{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(0,auto);gap:16px}.is-feat{grid-column:span 2;grid-row:span 2}.media{aspect-ratio:16/9}.is-feat .media{aspect-ratio:auto;flex:1 1 auto;min-height:300px}.is-tile .media{aspect-ratio:2/1}
+.tile-btn{position:absolute;inset:0;z-index:2;border:0;padding:0;margin:0;background:transparent;border-radius:22px;cursor:pointer;outline:2px solid transparent;outline-offset:6px;transition:outline-offset var(--dur-instant) var(--ease-out)}.tile-btn:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+.is-tile:active{transform:translateY(0) scale(0.985)!important;transition-duration:var(--dur-instant)}.tile-cta{color:var(--muted-foreground);transition:color var(--dur-fast) var(--ease-out)}.tile-cta svg{transition:transform var(--dur-fast) var(--ease-out)}.is-tile:hover .tile-cta,.is-tile:focus-within .tile-cta{color:var(--brand)}.is-tile:hover .tile-cta svg,.is-tile:focus-within .tile-cta svg{transform:translateX(3px)}
+.swap-1{animation:featA var(--dur-base) var(--ease-out)}.swap-2{animation:featB var(--dur-base) var(--ease-out)}@keyframes featA{from{opacity:0.4;transform:scale(0.985)}}@keyframes featB{from{opacity:0.4;transform:scale(0.985)}}
+::view-transition-group(*){animation-duration:var(--dur-slow);animation-timing-function:var(--ease-out)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.copy-btn.is-success{border-color:var(--brand);color:var(--brand)}.copy-btn.is-error{border-color:var(--destructive);color:var(--destructive);animation:shake var(--dur-slow) var(--ease-in-out)}.copy-btn.is-loading{cursor:progress}
+.spin{animation:spin 700ms linear infinite}.pop{animation:pop var(--dur-base) var(--ease-pop)}.draw path{stroke-dasharray:24;animation:draw var(--dur-base) var(--ease-out)}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes pop{from{transform:scale(0.8)}}@keyframes draw{from{stroke-dashoffset:24}}@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-4px)}40%,80%{transform:translateX(4px)}}
+.textlink{color:var(--foreground);border-radius:6px}.textlink:hover{color:var(--brand)}.textlink .ico{transition:transform var(--dur-fast) var(--ease-out)}
+.gridbg{background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse 70% 80% at 70% 30%,#000 10%,transparent 75%);mask-image:radial-gradient(ellipse 70% 80% at 70% 30%,#000 10%,transparent 75%)}
+.hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:64px;align-items:center}.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px}.row2{display:grid;grid-template-columns:200px minmax(0,1fr);gap:32px}.proj-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;align-items:center}.rev .media{order:2}.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.h1{font-size:96px}.st{font-size:44px}.nav-mobile-btn{display:none}
+@media (max-width:900px){.bento{grid-template-columns:minmax(0,1fr)}.is-feat{grid-column:auto;grid-row:auto}.is-feat .media{aspect-ratio:16/10;min-height:0;flex:none}.hero,.about,.proj-grid,.row2{grid-template-columns:minmax(0,1fr);gap:28px}.rev .media{order:0}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.h1{font-size:64px}.st{font-size:34px}.nav-desktop{display:none!important}.nav-mobile-btn{display:inline-flex}}
+@media (max-width:560px){.psr{grid-template-columns:minmax(0,1fr)!important}.g4,.g2{grid-template-columns:minmax(0,1fr)}.h1{font-size:52px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:1ms!important;transition-delay:0ms!important}.proj:hover,.proj:focus-within,.proj:hover .media-inner,.proj:focus-within .media-inner{transform:none}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: var(--background); color: var(--foreground)">
+
+<header style="position: sticky; top: 0; z-index: 50; background: color-mix(in oklch, var(--background) 80%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border)">
+<div style="max-width: 1152px; margin: 0 auto; padding: 0 24px; height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 24px">
+<a href="#inicio" style="display: flex; align-items: center; gap: 10px; color: var(--foreground); font-weight: 600; font-size: 17px; letter-spacing: -0.01em"><span aria-hidden="true" style="width: 28px; height: 28px; border-radius: 7px; border: 1px solid var(--input); display: inline-flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 12px; color: var(--brand)">MP</span>Marcos Paulo<span style="color: var(--brand); margin-left: -10px">.</span></a>
+<nav class="nav-desktop" aria-label="Principal" style="display: flex; align-items: center; gap: 28px; font-size: 14px">
+<a class="navlink" href="#sobre">Sobre</a><a class="navlink" href="#experiencia">Experiência</a><a class="navlink" href="#projetos">Projetos</a><a class="navlink" href="#estudos">Estudos</a><a class="navlink" href="#stack">Stack</a>
+<a class="btn btn-primary" href="#contato" style="height: 36px; padding: 0 14px; font-size: 14px">Fale comigo</a>
+</nav>
+<button class="nav-mobile-btn btn" type="button" aria-label="Abrir menu" aria-expanded="{{menuOpen}}" onClick="{{toggleMenu}}" style="width: 44px; padding: 0">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16"></path><path d="M4 18h16"></path><path d="M4 6h16"></path></svg>
+</button>
+</div>
+<div aria-hidden="true" style="height: 2px; background: var(--brand); transform-origin: left; transform: scaleX({{progress}})"></div>
+<sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}">
+<nav aria-label="Menu móvel" style="border-top: 1px solid var(--border); padding: 8px 24px 16px; display: flex; flex-direction: column; font-size: 16px">
+<a href="#sobre" style="padding: 12px 0">Sobre</a><a href="#experiencia" style="padding: 12px 0">Experiência</a><a href="#projetos" style="padding: 12px 0">Projetos</a><a href="#estudos" style="padding: 12px 0">Estudos</a><a href="#stack" style="padding: 12px 0">Stack</a><a href="#contato" style="padding: 12px 0; color: var(--brand)">Fale comigo</a>
+</nav>
+</sc-if>
+</header>
+
+<main>
+<!-- HERO -->
+<section id="inicio" style="position: relative; overflow: hidden; border-bottom: 1px solid var(--border)">
+<div class="gridbg" aria-hidden="true" style="position: absolute; inset: 0"></div>
+<div class="hero" style="position: relative; max-width: 1152px; margin: 0 auto; padding: 96px 24px 104px">
+<div style="display: flex; flex-direction: column; gap: 24px; min-width: 0">
+<p style="margin: 0; align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border: 1px solid var(--border); border-radius: 999px; background: var(--card); font-family: var(--mono); font-size: 13px; color: var(--muted-foreground)"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; background: var(--brand)"></span>Em transição para AI Engineer</p>
+<h1 class="h1" style="margin: 0; font-weight: 600; letter-spacing: -0.045em; line-height: 0.95">Marcos<br>Paulo<span style="color: var(--brand)">.</span></h1>
+<p style="margin: 0; font-size: 22px; line-height: 1.45; color: var(--muted-foreground); max-width: 560px; text-wrap: pretty">Engenheiro de software full stack · .NET, Node.js e React · <span style="color: var(--foreground)">rumo a AI Engineer</span></p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a class="btn btn-primary" href="#projetos">Ver projetos<svg class="ico ico-d" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg></a>
+<a class="btn" href="#"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect width="4" height="12" x="2" y="9"></rect><circle cx="4" cy="4" r="2"></circle></svg>LinkedIn</a>
+<a class="btn" href="#"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.360-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg>GitHub</a>
+</div>
+<dl style="margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 0; border-top: 1px solid var(--border); padding-top: 20px">
+<div style="padding-right: 28px; margin-right: 28px; border-right: 1px solid var(--border)"><dt style="font-family: var(--mono); font-size: 12px; color: var(--muted-foreground)">Experiência</dt><dd style="margin: 4px 0 0; font-size: 15px; font-weight: 500">Quase 5 anos</dd></div>
+<div style="padding-right: 28px; margin-right: 28px; border-right: 1px solid var(--border)"><dt style="font-family: var(--mono); font-size: 12px; color: var(--muted-foreground)">Hoje</dt><dd style="margin: 4px 0 0; font-size: 15px; font-weight: 500">HVEX · setor de energia</dd></div>
+<div><dt style="font-family: var(--mono); font-size: 12px; color: var(--muted-foreground)">Base</dt><dd style="margin: 4px 0 0; font-size: 15px; font-weight: 500">Itajubá, MG</dd></div>
+</dl>
+</div>
+<figure style="margin: 0; position: relative; justify-self: end; width: 100%; max-width: 380px">
+<span aria-hidden="true" style="position: absolute; left: -12px; top: -12px; width: 28px; height: 28px; border-left: 2px solid var(--brand); border-top: 2px solid var(--brand)"></span>
+<span aria-hidden="true" style="position: absolute; right: -12px; bottom: 44px; width: 28px; height: 28px; border-right: 2px solid var(--brand); border-bottom: 2px solid var(--brand)"></span>
+<div data-picture-slot="" style="width: 100%; aspect-ratio: 4 / 5; border-radius: 18px; border: 1px solid var(--border); background: var(--card); color: var(--muted-foreground); display: flex; align-items: center; justify-content: center; font-size: 14px">Seu retrato (vertical)</div>
+<figcaption style="margin-top: 14px; display: flex; justify-content: space-between; font-family: var(--mono); font-size: 12px; color: var(--muted-foreground)"><span>Itajubá, MG</span><span>Full stack · IA</span></figcaption>
+</figure>
+</div>
+</section>
+
+<div style="max-width: 1152px; margin: 0 auto; padding: 0 24px">
+
+<!-- SOBRE -->
+<section id="sobre" style="padding: 112px 0; border-bottom: 1px solid var(--border)">
+<div class="about">
+<div>
+<p style="margin: 0 0 16px; font-family: var(--mono); font-size: 13px; color: var(--brand)">01 / Sobre</p>
+<h2 class="st" style="margin: 0; font-weight: 600; letter-spacing: -0.03em; line-height: 1.05">Quem sou eu</h2>
+<div style="margin-top: 32px; padding: 20px; border: 1px solid var(--border); border-radius: 14px; background: var(--card); display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; font-family: var(--mono); font-size: 12px; color: var(--muted-foreground)">Idiomas</p>
+<p style="margin: 0; display: flex; justify-content: space-between; font-size: 15px"><span>Português</span><span style="color: var(--muted-foreground)">nativo</span></p>
+<p style="margin: 0; display: flex; justify-content: space-between; font-size: 15px"><span>Inglês</span><span style="color: var(--muted-foreground)">intermediário</span></p>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 22px; font-size: 18px; line-height: 1.7; color: var(--muted-foreground); padding-top: 34px">
+<p style="margin: 0; font-size: 26px; line-height: 1.4; color: var(--foreground); letter-spacing: -0.01em">Engenheiro de software com quase 5 anos de experiência, hoje na HVEX, desenvolvendo sistemas para o setor de energia de ponta a ponta.</p>
+<p style="margin: 0">No backend trabalho com .NET (C#) e Node.js usando Clean Architecture e DDD; no frontend, React e Next.js. Sou formado em Sistemas de Informação pela UNIFEI.</p>
+<p style="margin: 0">Estou migrando para AI Engineering: aplico Spec-Driven Development e harness engineering para agentes, e estudo LLMs, RAG e agentes.</p>
+</div>
+</div>
+</section>
+
+<!-- EXPERIÊNCIA -->
+<section id="experiencia" style="padding: 112px 0; border-bottom: 1px solid var(--border)">
+<p style="margin: 0 0 16px; font-family: var(--mono); font-size: 13px; color: var(--brand)">02 / Trajetória</p>
+<h2 class="st" style="margin: 0 0 56px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.05">Experiência</h2>
+<div class="row2" style="padding: 32px 0; border-top: 1px solid var(--border)">
+<div style="font-family: var(--mono); font-size: 13px; color: var(--muted-foreground); display: flex; flex-direction: column; gap: 6px"><span style="color: var(--brand)">JAN 2022 — ATUAL</span><span>Itajubá, MG</span></div>
+<div>
+<h3 style="margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.01em">Analista Desenvolvedor Pleno <span style="font-weight: 400; color: var(--muted-foreground)">· HVEX</span></h3>
+<p style="margin: 10px 0 20px; font-size: 16px; line-height: 1.65; color: var(--muted-foreground); max-width: 680px">Desenvolvimento de ponta a ponta de sistemas para o setor de energia.</p>
+<ul style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<li style="padding: 16px; border: 1px solid var(--border); border-radius: 12px; font-size: 14px; line-height: 1.55; color: var(--muted-foreground)"><span style="display: block; font-family: var(--mono); font-size: 11px; color: var(--brand); margin-bottom: 6px">APIs</span>REST em .NET e Node.js com Clean Architecture, DDD e testes.</li>
+<li style="padding: 16px; border: 1px solid var(--border); border-radius: 12px; font-size: 14px; line-height: 1.55; color: var(--muted-foreground)"><span style="display: block; font-family: var(--mono); font-size: 11px; color: var(--brand); margin-bottom: 6px">DADOS</span>PostgreSQL, RabbitMQ e Redis.</li>
+<li style="padding: 16px; border: 1px solid var(--border); border-radius: 12px; font-size: 14px; line-height: 1.55; color: var(--muted-foreground)"><span style="display: block; font-family: var(--mono); font-size: 11px; color: var(--brand); margin-bottom: 6px">FRONT E ENTREGA</span>React e Next.js, Docker e GitHub Actions.</li>
+<li style="padding: 16px; border: 1px solid var(--border); border-radius: 12px; font-size: 14px; line-height: 1.55; color: var(--muted-foreground)"><span style="display: block; font-family: var(--mono); font-size: 11px; color: var(--brand); margin-bottom: 6px">IA</span>IA aplicada ao fluxo de desenvolvimento.</li>
+</ul>
+</div>
+</div>
+<div class="row2" style="padding: 32px 0; border-top: 1px solid var(--border)">
+<div style="font-family: var(--mono); font-size: 13px; color: var(--muted-foreground); display: flex; flex-direction: column; gap: 6px"><span style="color: var(--brand)">2020 — 2025</span><span>Formação</span></div>
+<div style="display: flex; align-items: center; gap: 14px">
+<span aria-hidden="true" style="flex: none; width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--border); display: inline-flex; align-items: center; justify-content: center; color: var(--brand)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"></path><path d="M22 10v6"></path><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"></path></svg></span>
+<div><h3 style="margin: 0; font-size: 18px; font-weight: 600">Sistemas de Informação</h3><p style="margin: 4px 0 0; font-size: 15px; color: var(--muted-foreground)">Universidade Federal de Itajubá</p></div>
+</div>
+</div>
+</section>
+
+<!-- PROJETOS -->
+<section id="projetos" style="padding: 112px 0; border-bottom: 1px solid var(--border)">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 56px">
+<div><p style="margin: 0 0 16px; font-family: var(--mono); font-size: 13px; color: var(--brand)">03 / Projetos</p><h2 class="st" style="margin: 0; font-weight: 600; letter-spacing: -0.03em; line-height: 1.05">O que construí</h2></div>
+<p style="margin: 0; max-width: 360px; font-size: 15px; line-height: 1.6; color: var(--muted-foreground)">Problema, solução e resultado de cada projeto. Clique num card para trazê-lo ao destaque.</p>
+</div>
+<p class="sr-only" aria-live="polite">{{announce}}</p>
+<div class="bento">
+<sc-for list="{{projects}}" as="p" hint-placeholder-count="4">
+<article class="{{p.cardCls}}" style="position: relative; view-transition-name: {{p.vt}}; border: 1px solid var(--border); border-radius: 22px; background: var(--card); padding: 14px; box-shadow: {{p.ring}}; display: flex; flex-direction: column; gap: 16px; min-width: 0">
+<div class="media" style="position: relative; flex: none; border-radius: 14px; overflow: hidden; border: 1px solid var(--border); background: var(--background)">
+<div class="media-inner" aria-hidden="true" style="position: absolute; inset: 0; display: flex; flex-direction: column">
+<div style="height: 30px; flex: none; display: flex; align-items: center; gap: 6px; padding: 0 12px; border-bottom: 1px solid var(--border)"><span style="width: 8px; height: 8px; border-radius: 50%; background: var(--input)"></span><span style="width: 8px; height: 8px; border-radius: 50%; background: var(--input)"></span><span style="width: 8px; height: 8px; border-radius: 50%; background: var(--input)"></span><span style="margin-left: 10px; font-family: var(--mono); font-size: 10px; color: var(--muted-foreground)">{{p.slug}}</span></div>
+<sc-if value="{{p.isUni}}" hint-placeholder-val="{{ true }}">
+<div style="flex: 1; display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 14px; padding: 14px">
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="height: 8px; border-radius: 4px; background: color-mix(in oklch, var(--brand) 60%, transparent)"></span><span style="height: 8px; border-radius: 4px; background: var(--muted)"></span><span style="height: 8px; border-radius: 4px; background: var(--muted)"></span><span style="height: 8px; border-radius: 4px; background: var(--muted)"></span></div>
+<div style="display: flex; flex-direction: column; gap: 12px; min-width: 0">
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px"><span style="height: 46px; border-radius: 8px; border: 1px solid var(--border); background: var(--card)"></span><span style="height: 46px; border-radius: 8px; border: 1px solid var(--border); background: var(--card)"></span><span style="height: 46px; border-radius: 8px; border: 1px solid var(--border); background: var(--card)"></span></div>
+<div style="flex: 1; display: flex; align-items: flex-end; gap: 8px; padding: 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--card)"><span style="flex: 1; height: 40%; border-radius: 3px; background: color-mix(in oklch, var(--brand) 35%, transparent)"></span><span style="flex: 1; height: 62%; border-radius: 3px; background: color-mix(in oklch, var(--brand) 35%, transparent)"></span><span style="flex: 1; height: 48%; border-radius: 3px; background: color-mix(in oklch, var(--brand) 35%, transparent)"></span><span style="flex: 1; height: 78%; border-radius: 3px; background: color-mix(in oklch, var(--brand) 35%, transparent)"></span><span style="flex: 1; height: 66%; border-radius: 3px; background: color-mix(in oklch, var(--brand) 35%, transparent)"></span><span style="flex: 1; height: 90%; border-radius: 3px; background: var(--brand)"></span><span style="flex: 1; height: 72%; border-radius: 3px; background: color-mix(in oklch, var(--brand) 35%, transparent)"></span><span style="flex: 1; height: 56%; border-radius: 3px; background: color-mix(in oklch, var(--brand) 35%, transparent)"></span></div>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{p.isBrief}}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; padding: 14px">
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-family: var(--mono); font-size: 10px; color: var(--muted-foreground)">Fila</span><span style="height: 34px; border-radius: 6px; border: 1px solid var(--border); background: var(--card)"></span><span style="height: 34px; border-radius: 6px; border: 1px solid var(--border); background: var(--card)"></span><span style="height: 34px; border-radius: 6px; border: 1px solid var(--border); background: var(--card)"></span></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-family: var(--mono); font-size: 10px; color: var(--muted-foreground)">Produção</span><span style="height: 34px; border-radius: 6px; border: 1px solid var(--brand); background: color-mix(in oklch, var(--brand) 12%, var(--card))"></span><span style="height: 34px; border-radius: 6px; border: 1px solid var(--border); background: var(--card)"></span></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-family: var(--mono); font-size: 10px; color: var(--muted-foreground)">Entrega</span><span style="height: 34px; border-radius: 6px; border: 1px solid var(--border); background: var(--card)"></span></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-family: var(--mono); font-size: 10px; color: var(--muted-foreground)">Aceite</span><span style="height: 34px; border-radius: 6px; border: 1px solid var(--border); background: var(--card)"></span><span style="height: 34px; border-radius: 6px; border: 1px solid var(--border); background: var(--card)"></span></div>
+</div>
+</sc-if>
+<sc-if value="{{p.isFormula}}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 9px; padding: 14px 18px">
+<sc-for list="{{rankRows}}" as="r" hint-placeholder-count="6">
+<div style="display: grid; grid-template-columns: 24px 56px minmax(0, 1fr); align-items: center; gap: 12px"><span style="font-family: var(--mono); font-size: 10px; color: var(--muted-foreground)">{{r.n}}</span><span style="height: 8px; border-radius: 4px; background: var(--muted)"></span><span style="height: 8px; border-radius: 4px; width: {{r.w}}; background: {{r.c}}"></span></div>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{p.isStore}}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding: 14px 18px; align-content: center">
+<sc-for list="{{storeTiles}}" as="t" hint-placeholder-count="3">
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="aspect-ratio: 4 / 3; border-radius: 8px; background: {{t.bg}}; border: 1px solid var(--border)"></span><span style="height: 6px; width: 70%; border-radius: 3px; background: var(--muted)"></span><span style="height: 6px; width: 40%; border-radius: 3px; background: color-mix(in oklch, var(--brand) 50%, transparent)"></span></div>
+</sc-for>
+</div>
+</sc-if>
+</div>
+<span style="position: absolute; right: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; background: color-mix(in oklch, var(--background) 85%, transparent); border: 1px solid var(--border); font-size: 12px; color: var(--foreground)"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3l14 9-14 9z"></path></svg>Prévia em vídeo</span>
+</div>
+<sc-if value="{{p.isFeat}}" hint-placeholder-val="{{ true }}">
+<div style="padding: 6px 10px 6px; display: flex; flex-direction: column; gap: 18px; flex: 1; min-width: 0">
+<div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap">
+<span style="font-size: 12px; font-weight: 500; padding: 3px 10px; border-radius: 999px; background: var(--brand); color: var(--background)">Em destaque</span>
+<span style="font-family: var(--mono); font-size: 12px; color: var(--muted-foreground)">{{p.num}}</span>
+</div>
+<h3 id="feat-title" tabindex="-1" style="margin: -6px 0 0; font-size: 36px; font-weight: 600; letter-spacing: -0.025em; line-height: 1.1; outline: none">{{p.title}}</h3>
+<dl class="psr" style="margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px">
+<div><dt style="font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; color: var(--muted-foreground)">PROBLEMA</dt><dd style="margin: 6px 0 0; font-size: 15px; line-height: 1.55; color: var(--foreground)">{{p.problem}}</dd></div>
+<div><dt style="font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; color: var(--muted-foreground)">SOLUÇÃO</dt><dd style="margin: 6px 0 0; font-size: 15px; line-height: 1.55; color: var(--muted-foreground)">{{p.solution}}</dd></div>
+<div><dt style="font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; color: var(--brand)">RESULTADO</dt><dd style="margin: 6px 0 0; font-size: 15px; line-height: 1.55; color: var(--muted-foreground)">{{p.result}}</dd></div>
+</dl>
+<div style="margin-top: auto; padding-top: 18px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px">
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; min-width: 0">
+<sc-for list="{{p.tags}}" as="t" hint-placeholder-count="5"><li style="font-family: var(--mono); font-size: 11px; padding: 4px 8px; border-radius: 6px; background: var(--muted); color: var(--foreground)">{{t}}</li></sc-for>
+</ul>
+<div style="display: flex; gap: 10px">
+<a class="btn" href="#" style="height: 40px; font-size: 14px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6"></path><path d="m8 6-6 6 6 6"></path></svg>Código</a>
+<span class="tipwrap"><button class="btn" type="button" aria-disabled="true" aria-describedby="{{p.tipId}}" style="height: 40px; font-size: 14px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg>Ver online</button><span class="tip" role="tooltip" id="{{p.tipId}}">Sem deploy por enquanto</span></span>
+</div>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{p.isTile}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 0 6px 4px; display: flex; flex-direction: column; gap: 8px; flex: 1">
+<span style="font-family: var(--mono); font-size: 12px; color: var(--muted-foreground)">{{p.num}}</span>
+<h3 style="margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.2">{{p.title}}</h3>
+<span class="tile-cta" style="margin-top: auto; display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 500">Ver em destaque<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+</div>
+<button class="tile-btn" type="button" onClick="{{p.pick}}" aria-label="{{p.pickLabel}}"></button>
+</sc-if>
+</article>
+</sc-for>
+</div>
+<a class="textlink" href="#" style="margin-top: 40px; display: inline-flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 500">Ver todos os projetos no GitHub<svg class="ico ico-ur" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
+</section>
+
+<!-- ESTUDOS -->
+<section id="estudos" style="padding: 112px 0; border-bottom: 1px solid var(--border)">
+<p style="margin: 0 0 16px; font-family: var(--mono); font-size: 13px; color: var(--brand)">04 / Rumo a AI Engineer</p>
+<h2 class="st" style="margin: 0 0 56px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.05">O que estou estudando</h2>
+<div class="g4">
+<sc-for list="{{studies}}" as="s" hint-placeholder-count="4">
+<div style="padding: 24px 20px; border: 1px solid var(--border); border-radius: 16px; background: var(--card); display: flex; flex-direction: column; gap: 14px; min-height: 188px">
+<span style="font-family: var(--mono); font-size: 13px; color: var(--brand)">{{s.n}}</span>
+<h3 style="margin: 0; font-size: 18px; font-weight: 600; line-height: 1.3; letter-spacing: -0.01em">{{s.title}}</h3>
+<p style="margin: auto 0 0; font-size: 14px; line-height: 1.55; color: var(--muted-foreground)">{{s.desc}}</p>
+</div>
+</sc-for>
+</div>
+</section>
+
+<!-- STACK -->
+<section id="stack" style="padding: 112px 0; border-bottom: 1px solid var(--border)">
+<p style="margin: 0 0 16px; font-family: var(--mono); font-size: 13px; color: var(--brand)">05 / Stack</p>
+<h2 class="st" style="margin: 0 0 56px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.05">Tecnologias</h2>
+<div>
+<sc-for list="{{stack}}" as="g" hint-placeholder-count="5">
+<div class="row2" style="padding: 20px 0; border-top: 1px solid var(--border); align-items: center">
+<h3 style="margin: 0; font-family: var(--mono); font-size: 13px; font-weight: 400; color: var(--muted-foreground)">{{g.label}}</h3>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{g.items}}" as="i" hint-placeholder-count="4"><li style="font-size: 14px; font-weight: 500; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border); color: var(--foreground)">{{i}}</li></sc-for>
+</ul>
+</div>
+</sc-for>
+</div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato" style="padding: 112px 0 120px">
+<p style="margin: 0 0 16px; font-family: var(--mono); font-size: 13px; color: var(--brand)">06 / Contato</p>
+<h2 style="margin: 0; font-size: 72px; font-weight: 600; letter-spacing: -0.04em; line-height: 1">Vamos conversar<span style="color: var(--brand)">.</span></h2>
+<p style="margin: 20px 0 48px; font-size: 19px; line-height: 1.6; color: var(--muted-foreground); max-width: 560px">Quer falar sobre um projeto ou uma oportunidade? Me chame por um destes canais.</p>
+<div style="border: 1px solid var(--border); border-radius: 20px; background: var(--card); padding: 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<div style="min-width: 0"><p style="margin: 0 0 6px; font-family: var(--mono); font-size: 12px; color: var(--muted-foreground)">E-mail</p><p id="email-addr" style="margin: 0; font-size: 26px; font-weight: 500; letter-spacing: -0.01em; overflow-wrap: anywhere">{{email}}</p></div>
+<button class="{{copyCls}}" type="button" onClick="{{onCopy}}" aria-busy="{{busy}}" style="min-width: 176px">
+<sc-if value="{{isIdle}}" hint-placeholder-val="{{ true }}"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg></sc-if>
+<sc-if value="{{isLoading}}" hint-placeholder-val="{{ false }}"><svg class="spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.219-8.56"></path></svg></sc-if>
+<sc-if value="{{isSuccess}}" hint-placeholder-val="{{ false }}"><svg class="pop draw" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></sc-if>
+<sc-if value="{{isError}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4"></path><path d="M12 16h.01"></path></svg></sc-if>
+<span>{{copyLabel}}</span>
+</button>
+<p aria-live="polite" style="flex-basis: 100%; margin: 0; min-height: 20px; font-size: 14px; color: {{msgColor}}">{{liveMsg}}</p>
+</div>
+<div class="g2" style="margin-top: 16px">
+<a class="textlink" href="#" style="display: flex; align-items: center; justify-content: space-between; padding: 22px 24px; border: 1px solid var(--border); border-radius: 16px; font-size: 18px; font-weight: 500">LinkedIn<svg class="ico ico-ur" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
+<a class="textlink" href="#" style="display: flex; align-items: center; justify-content: space-between; padding: 22px 24px; border: 1px solid var(--border); border-radius: 16px; font-size: 18px; font-weight: 500">GitHub<svg class="ico ico-ur" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
+</div>
+</section>
+</div>
+</main>
+
+<footer style="border-top: 1px solid var(--border)">
+<div style="max-width: 1152px; margin: 0 auto; padding: 28px 24px; display: flex; justify-content: space-between; gap: 16px; font-size: 14px; color: var(--muted-foreground)">
+<span>© 2026 Marcos Paulo</span><a class="textlink" href="#inicio" style="color: var(--muted-foreground)">Voltar ao topo ↑</a>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":5340}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { menuOpen: false, copy: 'idle', progress: 0, sel: 'unidash', swap: 0, announce: '' };
+    this.onScroll = () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      const p = h > 0 ? Math.min(1, Math.max(0, window.scrollY / h)) : 0;
+      if (Math.abs(p - this.state.progress) > 0.005) this.setState({ progress: p });
+    };
+  }
+  componentDidMount() { window.addEventListener('scroll', this.onScroll, { passive: true }); }
+  componentWillUnmount() { window.removeEventListener('scroll', this.onScroll); clearTimeout(this.t1); clearTimeout(this.t2); }
+  feature(slug, title) {
+    if (slug === this.state.sel) return;
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const vt = !reduce && typeof document.startViewTransition === 'function';
+    const apply = () => new Promise((resolve) => this.setState({
+      sel: slug,
+      swap: vt ? 0 : (this.state.swap % 2) + 1,
+      announce: title + ' em destaque'
+    }, resolve)).then(() => undefined, () => undefined);
+    const safe = () => Promise.race([apply(), new Promise((r) => setTimeout(r, 300))]);
+    const focusFeat = () => { const h = document.getElementById('feat-title'); if (h) h.focus(); };
+    if (vt) { const t = document.startViewTransition(safe); t.finished.then(focusFeat, focusFeat); }
+    else safe().then(focusFeat);
+  }
+  selectEmail() {
+    const el = document.getElementById('email-addr');
+    if (!el) return;
+    const r = document.createRange(); r.selectNodeContents(el);
+    const s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+  }
+  copy(email) {
+    if (this.state.copy === 'loading') return;
+    clearTimeout(this.t1); clearTimeout(this.t2);
+    let done = false;
+    this.t1 = setTimeout(() => { if (!done) this.setState({ copy: 'loading' }); }, 150);
+    const finish = (ok) => {
+      done = true; clearTimeout(this.t1);
+      this.setState({ copy: ok ? 'success' : 'error' });
+      if (!ok) this.selectEmail();
+      this.t2 = setTimeout(() => this.setState({ copy: 'idle' }), ok ? 2000 : 4000);
+    };
+    try { navigator.clipboard.writeText(email).then(() => finish(true), () => finish(false)); }
+    catch (e) { finish(false); }
+  }
+  renderVals() {
+    const email = '[SEU E-MAIL]';
+    const c = this.state.copy;
+    const labels = { idle: 'Copiar e-mail', loading: 'Copiando…', success: 'E-mail copiado', error: 'Tente de novo' };
+    const msgs = { idle: '', loading: '', success: 'E-mail copiado para a área de transferência.', error: 'Não foi possível copiar. O endereço foi selecionado: use Ctrl+C (⌘C no Mac).' };
+    const raw = [
+      { slug: 'unidash', title: 'UniDash', featured: true, kind: 'uni', problem: 'Gestores de cursos de graduação em instituições públicas precisam acompanhar indicadores acadêmicos sem uma visão consolidada.', solution: 'Sistema web de apoio à gestão acadêmica, com dashboards de indicadores. API em NestJS e Prisma sobre PostgreSQL, gráficos com Recharts, tudo em Docker.', result: '[Resultado: quem usa, o que melhorou ou o que você aprendeu]', tags: ['Next.js', 'NestJS', 'Prisma', 'PostgreSQL', 'Recharts', 'Docker'] },
+      { slug: 'briefme', title: 'BriefMe', kind: 'brief', problem: 'Pedidos de design se perdem entre solicitação e entrega, e edições simultâneas geram conflito.', solution: 'Fluxo de briefings — solicitação, fila, produção, entrega e aceite — com papéis e concorrência otimista.', result: '[Resultado: quem usa, o que melhorou ou o que você aprendeu]', tags: ['.NET 10', 'Blazor Server', 'Clean Architecture', 'PostgreSQL', 'MinIO'] },
+      { slug: 'formula-magica-b3', title: 'Fórmula Mágica B3', kind: 'formula', problem: 'Aplicar “A Fórmula Mágica” (Joel Greenblatt) à B3 exige reunir dados espalhados em várias fontes públicas.', solution: 'Coleta dados públicos da CVM, B3 e Banco Central, ranqueia as empresas e recomenda uma carteira.', result: '[Resultado: quem usa, o que melhorou ou o que você aprendeu]', tags: ['TypeScript', 'Node.js', 'Python', 'SQLite', 'Turborepo'] }
+    ];
+    const sel = this.state.sel;
+    const numbered = raw.map((p, i) => ({ ...p, num: String(i + 1).padStart(2, '0') + ' / ' + String(raw.length).padStart(2, '0') }));
+    const ordered = [numbered.find((p) => p.slug === sel)].concat(numbered.filter((p) => p.slug !== sel));
+    const projects = ordered.map((p) => {
+      const feat = p.slug === sel;
+      return {
+        ...p,
+        isFeat: feat, isTile: !feat,
+        isUni: p.kind === 'uni', isBrief: p.kind === 'brief', isFormula: p.kind === 'formula', isStore: p.kind === 'store',
+        cardCls: feat ? 'proj is-feat' + (this.state.swap ? ' swap-' + this.state.swap : '') : 'proj is-tile',
+        vt: 'proj-' + p.slug,
+        tipId: 'tip-' + p.slug,
+        pick: () => this.feature(p.slug, p.title),
+        pickLabel: 'Ver ' + p.title + ' em destaque',
+        ring: feat ? '0 0 0 1px color-mix(in oklch, var(--brand) 35%, transparent)' : 'none'
+      };
+    });
+    const widths = ['92%', '81%', '74%', '63%', '55%', '47%'];
+    return {
+      menuOpen: this.state.menuOpen,
+      toggleMenu: () => this.setState({ menuOpen: !this.state.menuOpen }),
+      progress: this.state.progress,
+      projects,
+      announce: this.state.announce,
+      rankRows: widths.map((w, i) => ({ n: String(i + 1).padStart(2, '0'), w, c: i < 3 ? 'var(--brand)' : 'color-mix(in oklch, var(--brand) 35%, transparent)' })),
+      storeTiles: [{ bg: 'var(--muted)' }, { bg: 'color-mix(in oklch, var(--brand) 18%, var(--muted))' }, { bg: 'var(--muted)' }],
+      email,
+      onCopy: () => this.copy(email),
+      copyCls: 'btn copy-btn is-' + c,
+      busy: c === 'loading',
+      isIdle: c === 'idle', isLoading: c === 'loading', isSuccess: c === 'success', isError: c === 'error',
+      copyLabel: labels[c],
+      liveMsg: msgs[c],
+      msgColor: c === 'error' ? 'var(--destructive)' : 'var(--brand)',
+      studies: [
+        { n: '01', title: 'LLMs e engenharia de prompt', desc: 'Como os modelos funcionam e como escrever prompts confiáveis.' },
+        { n: '02', title: 'RAG e embeddings', desc: 'Busca semântica e recuperação de contexto para respostas fundamentadas.' },
+        { n: '03', title: 'Agentes, tool use e MCP', desc: 'Agentes que usam ferramentas e se conectam a sistemas via MCP.' },
+        { n: '04', title: 'Avaliação de sistemas com LLM (evals)', desc: 'Medir qualidade e regressões de aplicações com LLM.' }
+      ],
+      stack: [
+        { label: 'Backend', items: ['C#', '.NET', 'ASP.NET Core', 'Node.js', 'NestJS', 'Clean Architecture', 'DDD'] },
+        { label: 'Frontend', items: ['TypeScript', 'React', 'Next.js', 'Tailwind CSS'] },
+        { label: 'Dados e mensageria', items: ['PostgreSQL', 'Redis', 'RabbitMQ'] },
+        { label: 'DevOps', items: ['Docker', 'GitHub Actions'] },
+        { label: 'IA no desenvolvimento', items: ['Spec-Driven Development', 'Harness engineering para agentes'] }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -146,7 +146,7 @@ None - a página é estática; só renderiza links para LinkedIn/GitHub e não c
 5. **ABOUT-02** The seção `sobre` SHALL mostrar os idiomas "Português — nativo" e "Inglês — intermediário".
 2. **STACK-01** The seção `stack` SHALL agrupar tecnologias por categoria, mostrando o nome de cada categoria e seus itens.
 3. **CONTACT-01** The seção `contato` SHALL mostrar um link para cada canal de contato definido no conteúdo, com rótulo visível.
-6. **CONTACT-02** The page SHALL NOT conter o telefone que consta em `Profile.pdf` (`35997713375`, com ou sem formatação).
+6. **CONTACT-02** The page SHALL NOT conter o telefone que consta em `Profile.pdf` (com ou sem formatação; o número não é escrito no repositório).
 7. **CONTACT-03** The seção `contato` SHALL mostrar o link `mailto:marcosphip7@gmail.com` com o rótulo "marcosphip7@gmail.com".
 4. **FOOT-01** The footer SHALL mostrar "© <ano corrente> <nome do usuário>".
 

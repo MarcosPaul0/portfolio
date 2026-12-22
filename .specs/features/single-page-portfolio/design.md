@@ -140,7 +140,7 @@ The only "failure" is empty data (PROJ-03) and an experience with no end date (E
 | N1 | `skills-list.tsx` and the template hero text are deleted. The PAGE-04 test renders the full app at `/` and asserts both strings are absent. |
 | N2 | Every external anchor is `ExternalLink`, which forces `target`/`rel`. The LINK-01 test renders the full app and asserts every `a[href^="http"]` has both attributes, so a raw `<a>` added later also fails it. |
 | N3 | Dark-only tokens with no light `:root` block, plus the `class="dark"` on `<html>`. The DS-02 contrast test runs on the parsed tokens. |
-| N4 | The phone number is never written into `src/`. The CONTACT-02 test renders the full app and asserts that the text and every `href` contain neither `35997713375` nor that digit sequence with formatting (`/3\D*5\D*9\D*9\D*7\D*7\D*1\D*3\D*3\D*7\D*5/`). |
+| N4 | The phone number is never written into the repository. The CONTACT-02 test renders the full app and asserts that neither the text nor any `href` matches a Brazilian phone pattern (`src/test/private-data.ts`), and that no `tel:` link exists. |
 | N5 | `Profile.pdf` is in `.gitignore` before the first `git add`. The REPO-01 test reads `.gitignore` and runs `git log --all --format=%H -- Profile.pdf`, expecting empty output. |
 
 ---

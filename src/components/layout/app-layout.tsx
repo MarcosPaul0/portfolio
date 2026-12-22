@@ -1,13 +1,17 @@
 import { Outlet } from 'react-router-dom'
 
+import { useScrollToHash } from '@/hooks/use-scroll-to-hash'
+
 import { Footer } from './footer'
 import { Header } from './header'
 
 export function AppLayout() {
+  useScrollToHash()
+
   return (
     <div className="flex min-h-svh flex-col">
       <Header />
-      <main className="mx-auto w-full max-w-5xl flex-1 px-6 py-10">
+      <main className="flex-1">
         <Outlet />
       </main>
       <Footer />
