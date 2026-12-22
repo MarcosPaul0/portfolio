@@ -77,7 +77,7 @@ export function HeroSection() {
           />
           <span
             aria-hidden="true"
-            className="absolute -right-3 bottom-11 size-7.5 border-r-2 border-b-2 border-primary"
+            className="absolute -right-3 bottom-4.5 size-7.5 border-r-2 border-b-2 border-primary"
           />
           <img
             src={photo}
@@ -87,8 +87,7 @@ export function HeroSection() {
             className="aspect-4/5 w-full rounded-portrait border bg-card object-cover"
           />
           <figcaption className="mt-3.5 flex justify-between font-mono text-xs text-muted-foreground">
-            <span>{profile.location}</span>
-            <span>{profile.photoTagline}</span>
+            {profile.photoTagline}
           </figcaption>
         </figure>
       </div>

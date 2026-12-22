@@ -5,11 +5,8 @@ import { HeroSection } from './components/hero-section'
 import { ProjectsSection } from './components/projects-section'
 import { StackSection } from './components/stack-section'
 import { StudySection } from './components/study-section'
-import { useScrollToHash } from './hooks/use-scroll-to-hash'
 
 export function HomePage() {
-  useScrollToHash()
-
   return (
     <>
       <HeroSection />

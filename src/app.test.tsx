@@ -46,7 +46,7 @@ describe('home page', () => {
 
     expect(photo).toHaveClass('aspect-4/5', 'object-cover')
     const caption = photo.closest('figure')!.querySelector('figcaption')!
-    expect([...caption.children].map((el) => el.textContent)).toEqual(['Itajubá, MG', 'Full stack · IA'])
+    expect(caption).toHaveTextContent(/^Full stack · IA$/)
   })
 
   it('PAGE-04 renders none of the old template placeholder texts', () => {
@@ -350,6 +350,53 @@ describe('page structure and navigation', () => {
     try {
       renderApp('/#projetos')
       expect(scrolled.map((el) => el.id)).toEqual(['projetos'])
+    } finally {
+      Element.prototype.scrollIntoView = original
+    }
+  })
+
+  it('PAGE-02 clicking an in-page link smoothly scrolls to the section, even twice in a row', async () => {
+    const scrolled: [string, ScrollIntoViewOptions | boolean | undefined][] = []
+    const original = Element.prototype.scrollIntoView
+    Element.prototype.scrollIntoView = function (this: Element, options) {
+      scrolled.push([this.id, options])
+    }
+    try {
+      const { router } = renderApp('/')
+      const user = userEvent.setup()
+      const hero = document.getElementById('inicio')!
+      const footer = screen.getByRole('contentinfo')
+
+      await user.click(within(hero).getByRole('link', { name: 'Ver projetos' }))
+      expect(router.state.location.hash).toBe('#projetos')
+      await user.click(within(footer).getByRole('link', { name: /Voltar ao topo/ }))
+      await user.click(within(footer).getByRole('link', { name: /Voltar ao topo/ }))
+
+      expect(scrolled).toEqual([
+        ['projetos', { behavior: 'smooth' }],
+        ['inicio', { behavior: 'smooth' }],
+        ['inicio', { behavior: 'smooth' }],
+      ])
+    } finally {
+      Element.prototype.scrollIntoView = original
+    }
+  })
+
+  it('PAGE-02 a mobile menu link closes the menu and then scrolls to the section', async () => {
+    const scrolled: { id: string; menuOpen: boolean }[] = []
+    const original = Element.prototype.scrollIntoView
+    Element.prototype.scrollIntoView = function (this: Element) {
+      scrolled.push({ id: this.id, menuOpen: document.getElementById('menu-mobile') !== null })
+    }
+    try {
+      renderApp('/')
+      const user = userEvent.setup()
+      await user.click(screen.getByRole('button', { name: 'Abrir menu' }))
+      const menu = screen.getByRole('navigation', { name: 'Menu móvel' })
+
+      await user.click(within(menu).getByRole('link', { name: 'Sobre' }))
+
+      expect(scrolled).toEqual([{ id: 'sobre', menuOpen: false }])
     } finally {
       Element.prototype.scrollIntoView = original
     }

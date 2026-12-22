@@ -162,22 +162,22 @@
 
 /* Dark-only theme (DS-01): there is no light palette. */
 :root {
-    --brand: oklch(0.77 0.15 163);
+    --brand: #82c0cc; /* #00b4d8 #3e9dfb #afe92d */
 
-    --background: oklch(0.145 0.005 163);
-    --foreground: oklch(0.97 0.005 163);
-    --card: oklch(0.185 0.006 163);
+    --background: oklch(0.145 0.005 219);
+    --foreground: oklch(0.97 0.005 219);
+    --card: oklch(0.185 0.006 219);
     --card-foreground: var(--foreground);
-    --popover: oklch(0.185 0.006 163);
+    --popover: oklch(0.185 0.006 219);
     --popover-foreground: var(--foreground);
     --primary: var(--brand);
     --primary-foreground: var(--background);
-    --secondary: oklch(0.24 0.008 163);
+    --secondary: oklch(0.24 0.008 219);
     --secondary-foreground: var(--foreground);
-    --muted: oklch(0.24 0.008 163);
-    --shine: oklch(0.3 0.008 163);
-    --muted-foreground: oklch(0.72 0.01 163);
-    --accent: oklch(0.26 0.01 163);
+    --muted: oklch(0.24 0.008 219);
+    --shine: oklch(0.3 0.008 219);
+    --muted-foreground: oklch(0.72 0.01 219);
+    --accent: oklch(0.26 0.01 219);
     --accent-foreground: var(--foreground);
     --destructive: oklch(0.704 0.191 22.216);
     --border: oklch(1 0 0 / 10%);

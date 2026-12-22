@@ -23,10 +23,19 @@ function resolve(tokens: Map<string, string>, name: string): string {
   return ref ? resolve(tokens, ref[1]) : value
 }
 
+// Hex (#rrggbb) -> linear sRGB -> WCAG relative luminance.
+function hexLuminance(hex: string): number {
+  const [r, g, b] = [1, 3, 5]
+    .map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+    .map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b
+}
+
 // OKLCH -> linear sRGB (Björn Ottosson's matrices) -> WCAG relative luminance.
-function luminance(oklch: string): number {
-  const match = oklch.match(/^oklch\(\s*([\d.]+)\s+([\d.]+)\s+([\d.]+)\s*\)$/)
-  if (!match) throw new Error(`not an opaque oklch() color: ${oklch}`)
+function luminance(color: string): number {
+  if (/^#[0-9a-fA-F]{6}$/.test(color)) return hexLuminance(color)
+  const match = color.match(/^oklch\(\s*([\d.]+)\s+([\d.]+)\s+([\d.]+)\s*\)$/)
+  if (!match) throw new Error(`not an opaque oklch() or #rrggbb color: ${color}`)
   const [L, C, h] = match.slice(1).map(Number)
   const a = C * Math.cos((h * Math.PI) / 180)
   const b = C * Math.sin((h * Math.PI) / 180)
@@ -69,7 +78,7 @@ describe('design tokens', () => {
     expect(tokens.get('--primary')).toBe('var(--brand)')
     expect(tokens.get('--ring')).toBe('var(--brand)')
     const brand = tokens.get('--brand')!
-    expect(brand).toMatch(/^oklch\(/)
+    expect(brand).toMatch(/^(oklch\(|#[0-9a-fA-F]{6}$)/)
     const others = [...tokens].filter(([name]) => name !== '--brand')
     expect(others.filter(([, value]) => value === brand)).toEqual([])
   })
