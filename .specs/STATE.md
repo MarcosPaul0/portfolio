@@ -43,3 +43,4 @@
 - **Blockers**: that answer; an independent Verifier runs only if the user asks for a sub-agent
 - **Uncommitted files**: none
 - **Branch**: `feat/single-page-portfolio`, not pushed (no remote). The phone number is in local git history (commits before 860e15b) - rewrite before any push if the user agrees.
+- **Also done**: `.specs/features/hero-grid-sway` (2026-12-22), built and self-verified; nothing pending
