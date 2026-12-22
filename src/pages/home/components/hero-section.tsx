@@ -6,6 +6,7 @@ import { buttonVariants } from '@/components/ui/button'
 import { getContactLinks, getProfile } from '@/services/profile'
 
 import { ContactIcon } from './contact-icon'
+import { HeroGrid } from './hero-grid'
 
 export function HeroSection() {
   const profile = getProfile()
@@ -18,7 +19,7 @@ export function HeroSection() {
       aria-labelledby="inicio-title"
       className="relative overflow-hidden border-b"
     >
-      <div aria-hidden="true" className="absolute inset-0 bg-hero-grid" />
+      <HeroGrid />
       <div className="relative mx-auto grid max-w-page items-center gap-7 px-6 pt-24 pb-26 wide:grid-cols-(--cols-hero) wide:gap-16">
         <div className="flex min-w-0 flex-col gap-6">
           <p className="inline-flex items-center gap-2 self-start rounded-full border bg-card px-3 py-1.5 font-mono text-label text-muted-foreground">

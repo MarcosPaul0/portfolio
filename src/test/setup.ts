@@ -11,6 +11,9 @@ Element.prototype.scrollIntoView = function scrollIntoView() {}
 HTMLMediaElement.prototype.play = async () => {}
 HTMLMediaElement.prototype.pause = () => {}
 
+// jsdom has no canvas; hero-grid.test.tsx fakes it where the drawing matters.
+HTMLCanvasElement.prototype.getContext = () => null
+
 // jsdom has no layout, so tests say what is on screen with intersect().
 globalThis.IntersectionObserver = FakeIntersectionObserver
 

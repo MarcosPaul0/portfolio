@@ -16,6 +16,7 @@
 - **Decision**: Motion uses only the four duration and three easing tokens in `src/index.css`, through CSS and the View Transitions API. Every animation answers an action or shows a state; no animation library, no scroll reveal.
 - **Reason**: The user's motion system (`portfolio-redesign/source/Microinteracoes.dc.html`) binds all components.
 - **Exception**: the study cards fade in on scroll (`blur-fade`), asked by the user on 2026-12-17 (portfolio-redesign Q6). It is CSS plus `useInView`, with no animation library.
+- **Exception**: the hero grid sways all the time and moves away from the mouse (`HeroGrid`), asked by the user on 2026-12-22 (hero-grid-sway Q2, Q5: "com reação ao mouse", "segue a recomendação"). It is a canvas, with no animation library, and stops with reduced motion or off screen.
 - **Trade-off**: Complex choreography would need a new decision.
 - **Scope**: every component
 - **Date**: 2026-12-17

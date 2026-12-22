@@ -357,12 +357,16 @@
   }
 }
 
+/* The grid at rest. With data-swaying a canvas draws it moving (HeroGrid), under the same mask. */
 @utility bg-hero-grid {
   background-image:
     linear-gradient(var(--border) 1px, transparent 1px),
     linear-gradient(90deg, var(--border) 1px, transparent 1px);
   background-size: 56px 56px;
   mask-image: radial-gradient(ellipse 70% 80% at 70% 30%, #000 10%, transparent 75%);
+  &[data-swaying] {
+    background-image: none;
+  }
 }
 
 /* Reduced motion (MOT-01): states still change, instantly and in place. */
