@@ -1,8 +1,3 @@
-export type Language = {
-  name: string
-  level: string
-}
-
 export type Profile = {
   name: string
   headline: string
@@ -13,8 +8,7 @@ export type Profile = {
   location: string
   photoAlt: string
   photoTagline: string
-  about: string[]
-  languages: Language[]
+  about: { statement: string; topics: { title: string; text: string }[] }
 }
 
 export type ContactLink = {

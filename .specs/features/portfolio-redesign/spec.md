@@ -56,6 +56,7 @@ None - toda decisão em aberto foi respondida em `## Answers`.
 - Q5 Botão "Reproduzir prévia" no lugar do selo em telas de toque: "Sim, botão no toque (Recommended)" - criteria MEDIA-06
 - Q6 Pedido depois da entrega (2026-12-17): "na sessão de o que estou estudando aplique o efeito de `https://magicui.design/docs/components/blur-fade` com um delay maior para aparecer o último em relação ao primeiro" - criteria STUDY-05
 - Q7 Ajuste do efeito (2026-12-17): "os cards só devem ser exibidos com o efeito quando aparecerem em tela pelo scroll" - criteria STUDY-05
+- Q8 Pedido depois da entrega (2026-12-22): "agora remova o card de idiomas e melhore essa sessão" - criteria ABOUT-04, AD-004
 
 ## Superseded requirements
 
@@ -68,7 +69,7 @@ Os testes destes requisitos de `single-page-portfolio` mudam junto com eles. Os 
 | PROJ-04 (4 projetos, rótulo "Destaque") | PROJ-08 |
 | PAGE-02 (último item "Contato") | NAV-02; o destino `#contato` continua |
 | NAV-01 (corte em 640px) | NAV-03 (corte em 900px) |
-| ABOUT-02 ("Português — nativo" numa linha) | ABOUT-03 |
+| ABOUT-02 ("Português — nativo" numa linha) e ABOUT-03 (quadro "Idiomas") | ABOUT-04 |
 | EXP-01 (travessão curto no período), EXP-02, EXP-03 ("jan 2022 – atual", frases longas) | EXP-04 |
 | EDU-01 (formação numa linha) | EDU-02 |
 | STACK-01 (marcação `dt`/`dd`) | STACK-02 |
@@ -90,7 +91,7 @@ Os testes destes requisitos de `single-page-portfolio` mudam junto com eles. Os 
 3. **VIS-03** The system SHALL definir em `src/index.css` os tokens `--dur-instant` 100ms, `--dur-fast` 160ms, `--dur-base` 240ms, `--dur-slow` 320ms, `--ease-out` `cubic-bezier(0.2, 0.8, 0.2, 1)`, `--ease-in-out` `cubic-bezier(0.65, 0, 0.35, 1)` e `--ease-pop` `cubic-bezier(0.34, 1.4, 0.64, 1)`, e a fonte mono Geist Mono.
 4. **HERO-04** The hero SHALL mostrar o selo "Em transição para AI Engineer", o botão "Ver projetos" para `#projetos`, os links LinkedIn e GitHub e os fatos "Experiência: Quase 5 anos", "Hoje: HVEX · setor de energia" e "Base: Itajubá, MG".
 5. **HERO-05** The hero SHALL mostrar a foto atual do usuário recortada em 4:5, com a legenda "Itajubá, MG" e "Full stack · IA".
-6. **ABOUT-03** The seção `sobre` SHALL mostrar os três parágrafos do design e o quadro "Idiomas" com "Português" "nativo" e "Inglês" "intermediário".
+6. **ABOUT-04** The seção `sobre` SHALL mostrar a frase principal do design e, abaixo dela, os outros dois parágrafos com os títulos "O que eu trago" e "Para onde vou", sem os idiomas.
 7. **EXP-04** The seção `experiencia` SHALL mostrar "jan 2022 — atual", o cargo, a HVEX e quatro quadros rotulados "APIs", "Dados", "Front e entrega" e "IA", com os textos do design.
 8. **EDU-02** The seção `experiencia` SHALL mostrar a formação "Sistemas de Informação", "Universidade Federal de Itajubá", "2020 — 2025".
 9. **STUDY-04** The seção `estudos` SHALL numerar os quatro tópicos de "01" a "04", com as descrições do design.
@@ -216,7 +217,11 @@ O endereço continua sendo um link `mailto:` (CONTACT-03), com a aparência do d
 
 ## Differences from the source
 
-None nas capturas. O sistema de microinterações pede "Sem reveal no scroll"; a seção `estudos` é a exceção pedida pelo usuário (Q6). Os textos entre colchetes e o espaço "Seu retrato (vertical)" são conteúdo provisório do design, preenchido com dados reais.
+| Source shows | Product shows | Confirmed |
+| --- | --- | --- |
+| Quadro "Idiomas" e texto em duas colunas na seção `sobre` | Frase principal em largura total e dois blocos com título | y - AD-004 |
+
+O sistema de microinterações pede "Sem reveal no scroll"; a seção `estudos` é a exceção pedida pelo usuário (Q6). Os textos entre colchetes e o espaço "Seu retrato (vertical)" são conteúdo provisório do design, preenchido com dados reais.
 
 ## Sources
 

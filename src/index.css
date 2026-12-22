@@ -197,7 +197,6 @@
     --stagger-step: 100ms;
 
     --cols-hero: minmax(0, 7fr) minmax(0, 5fr);
-    --cols-about: minmax(0, 5fr) minmax(0, 7fr);
     --cols-row: 12.5rem minmax(0, 1fr);
     --cols-sidebar: 3.5rem minmax(0, 1fr);
     --cols-ranking: 1.5rem 3.5rem minmax(0, 1fr);

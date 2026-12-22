@@ -22,6 +22,13 @@
 - **Date**: 2026-12-17
 - **Status**: active
 
+### AD-004 (active)
+- **Decision**: The about section has no language card. It shows the statement at full width and the other two texts side by side, titled "O que eu trago" and "Para onde vou".
+- **Reason**: The user asked on 2026-12-22: "agora remova o card de idiomas e melhore essa sessão". The layout and the titles were delegated.
+- **Scope**: `sobre` section; departs from the redesign captures
+- **Date**: 2026-12-22
+- **Status**: active
+
 ## Testing
 
 > From `package.json` and `vite.config.ts`. Vitest was chosen and approved by the user in single-page-portfolio Q8 (2026-12-16). There was no test runner before.

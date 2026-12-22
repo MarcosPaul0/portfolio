@@ -21,15 +21,20 @@ const profile: Profile = {
   location: 'Itajubá, MG',
   photoAlt: 'Foto de Marcos Paulo',
   photoTagline: 'Full stack · IA',
-  about: [
-    'Engenheiro de software com quase 5 anos de experiência, hoje na HVEX, desenvolvendo sistemas para o setor de energia de ponta a ponta.',
-    'No backend trabalho com .NET (C#) e Node.js usando Clean Architecture e DDD; no frontend, React e Next.js. Sou formado em Sistemas de Informação pela UNIFEI.',
-    'Estou migrando para AI Engineering: aplico Spec-Driven Development e harness engineering para agentes, e estudo LLMs, RAG e agentes.',
-  ],
-  languages: [
-    { name: 'Português', level: 'nativo' },
-    { name: 'Inglês', level: 'intermediário' },
-  ],
+  about: {
+    statement:
+      'Engenheiro de software com quase 5 anos de experiência, hoje na HVEX, desenvolvendo sistemas para o setor de energia de ponta a ponta.',
+    topics: [
+      {
+        title: 'O que eu trago',
+        text: 'No backend trabalho com .NET (C#) e Node.js usando Clean Architecture e DDD; no frontend, React e Next.js. Sou formado em Sistemas de Informação pela UNIFEI.',
+      },
+      {
+        title: 'Para onde vou',
+        text: 'Estou migrando para AI Engineering: aplico Spec-Driven Development e harness engineering para agentes, e estudo LLMs, RAG e agentes.',
+      },
+    ],
+  },
 }
 
 export function getProfile(): Profile {

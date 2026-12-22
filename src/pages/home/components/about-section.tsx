@@ -2,31 +2,23 @@ import { Section, SectionHeading } from '@/components/section'
 import { getProfile } from '@/services/profile'
 
 export function AboutSection() {
-  const { about, languages } = getProfile()
-  const [statement, ...paragraphs] = about
+  const { statement, topics } = getProfile().about
 
   return (
     <Section id="sobre">
-      <div className="grid gap-7 wide:grid-cols-(--cols-about) wide:gap-16">
-        <div>
-          <SectionHeading id="sobre" eyebrow="01 / Sobre" title="Quem sou eu" />
-          <div className="mt-8 flex flex-col gap-2.5 rounded-frame border bg-card p-5">
-            <h3 className="font-mono text-xs text-muted-foreground">Idiomas</h3>
-            <ul className="flex flex-col gap-2.5">
-              {languages.map((language) => (
-                <li key={language.name} className="flex justify-between text-ui">
-                  <span>{language.name}</span> <span className="text-muted-foreground">{language.level}</span>
-                </li>
-              ))}
-            </ul>
+      <SectionHeading id="sobre" eyebrow="01 / Sobre" title="Quem sou eu" />
+      <p className="mt-10 max-w-250 text-statement leading-statement tracking-near text-balance wide:mt-14 wide:text-title">
+        {statement}
+      </p>
+      <div className="mt-12 grid gap-10 wide:mt-16 wide:grid-cols-2 wide:gap-16">
+        {topics.map((topic) => (
+          <div key={topic.title} className="border-t pt-6">
+            <h3 className="font-mono text-label text-primary">{topic.title}</h3>
+            <p className="mt-4 text-lg leading-body text-pretty text-muted-foreground">
+              {topic.text}
+            </p>
           </div>
-        </div>
-        <div className="flex flex-col gap-5.5 pt-8.5 text-lg leading-body text-muted-foreground">
-          <p className="text-statement leading-statement tracking-near text-foreground">{statement}</p>
-          {paragraphs.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
-        </div>
+        ))}
       </div>
     </Section>
   )

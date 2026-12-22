@@ -170,7 +170,8 @@ describe('about', () => {
   it('ABOUT-01 the about section shows 1 to 3 paragraphs of the profile text', () => {
     renderApp('/')
     const about = document.getElementById('sobre')!
-    const paragraphs = getProfile().about
+    const { statement, topics } = getProfile().about
+    const paragraphs = [statement, ...topics.map((topic) => topic.text)]
 
     expect(paragraphs.length).toBeGreaterThanOrEqual(1)
     expect(paragraphs.length).toBeLessThanOrEqual(3)
@@ -179,7 +180,7 @@ describe('about', () => {
     }
   })
 
-  it('ABOUT-03 the about section shows the redesign texts and the languages with their levels', () => {
+  it('ABOUT-04 the about section shows the statement, then the two titled texts, and no languages', () => {
     renderApp('/')
     const about = document.getElementById('sobre')!
 
@@ -188,11 +189,15 @@ describe('about', () => {
       'No backend trabalho com .NET (C#) e Node.js usando Clean Architecture e DDD; no frontend, React e Next.js. Sou formado em Sistemas de Informação pela UNIFEI.',
       'Estou migrando para AI Engineering: aplico Spec-Driven Development e harness engineering para agentes, e estudo LLMs, RAG e agentes.',
     ])
-    expect(within(about).getByRole('heading', { level: 3, name: 'Idiomas' })).toBeInTheDocument()
-    expect(within(about).getAllByRole('listitem').map((li) => li.textContent)).toEqual([
-      'Português nativo',
-      'Inglês intermediário',
+    expect(
+      within(about)
+        .getAllByRole('heading', { level: 3 })
+        .map((h) => [h.textContent, h.nextElementSibling?.textContent?.split(' ', 3).join(' ')]),
+    ).toEqual([
+      ['O que eu trago', 'No backend trabalho'],
+      ['Para onde vou', 'Estou migrando para'],
     ])
+    expect(about).not.toHaveTextContent(/idiomas|português|inglês/i)
   })
 })
 
