@@ -1,12 +1,12 @@
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
 
-import { act, render } from '@testing-library/react'
+import { act, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { intersect } from '@/test/intersection'
 
-import { sway } from '../hooks/use-net-canvas'
+import { push, sway } from '../hooks/use-net-canvas'
 import { HeroGrid } from './hero-grid'
 import { HeroSection } from './hero-section'
 
@@ -227,5 +227,91 @@ describe('hero grid', () => {
 
     expect(grid).toHaveClass('bg-hero-grid')
     expect(grid).not.toHaveAttribute('data-swaying')
+  })
+
+  /** The hero after `ms` of animation, and how far its net is from the wave alone. */
+  function renderHero() {
+    const { container } = render(<HeroSection />)
+    const section = container.querySelector('section')!
+    intersect(container.querySelector('canvas')!.parentElement!, true)
+    // The first frame only starts the clock.
+    runFrames(16)
+    const pushed = () => {
+      const elapsed = now - 16
+      // Vertical lines come first, one every 56px from x = -56, with a point every 14px.
+      return lines.slice(0, 24).flatMap((line, i) =>
+        line.map((point, j) => {
+          const rest = { x: (i - 1) * 56 + 0.5, y: j * 14 - 56 }
+          const wave = sway(rest.x, rest.y, elapsed)
+          return { rest, by: { x: point.x - wave.x, y: point.y - wave.y } }
+        }),
+      )
+    }
+    const furthest = () => Math.max(...pushed().map(({ by }) => Math.hypot(by.x, by.y)))
+    return { section, pushed, furthest }
+  }
+
+  it('GRID-09 pushes away from the mouse every crossing under 160px, by at most 12px', () => {
+    const mouse = { x: 600, y: 300 }
+    for (const point of crossings()) {
+      const away = push(point.x, point.y, mouse)
+      const amount = Math.hypot(away.x, away.y)
+      expect(amount).toBeLessThanOrEqual(12)
+      if (distance(point, mouse) >= 160) expect(amount).toBe(0)
+      else {
+        expect(amount).toBeGreaterThan(0)
+        expect(distance({ x: point.x + away.x, y: point.y + away.y }, mouse)).toBeCloseTo(
+          distance(point, mouse) + amount,
+        )
+      }
+    }
+  })
+
+  it.each(['the background', 'the title', 'the photo'])('GRID-09 the net reacts to a mouse over %s', (place) => {
+    const { section, pushed, furthest } = renderHero()
+    const target = {
+      'the background': section,
+      'the title': screen.getByRole('heading', { level: 1 }),
+      'the photo': screen.getByRole('img'),
+    }[place]!
+    expect(furthest()).toBeLessThan(1e-6)
+
+    fireEvent.pointerMove(target, { pointerType: 'mouse', clientX: 600, clientY: 300 })
+    runFrames(1000)
+
+    expect(furthest()).toBeGreaterThan(10)
+    expect(furthest()).toBeLessThanOrEqual(12)
+    for (const { rest, by } of pushed()) {
+      const outward = by.x * (rest.x - 600) + by.y * (rest.y - 300)
+      if (distance(rest, { x: 600, y: 300 }) < 159) expect(outward).toBeGreaterThan(0)
+      else expect(Math.hypot(by.x, by.y)).toBeLessThan(0.01)
+    }
+  })
+
+  it('GRID-10 goes back to the wave alone within 1s after the mouse leaves, without a jump', () => {
+    const { section, furthest } = renderHero()
+    fireEvent.pointerMove(section, { pointerType: 'mouse', clientX: 600, clientY: 300 })
+    runFrames(1000)
+
+    fireEvent.pointerLeave(section, { pointerType: 'mouse' })
+    const start = now
+    let previous = furthest()
+    while (now - start < 990) {
+      runFrames(16)
+      const current = furthest()
+      expect(previous - current).toBeLessThan(1)
+      expect(current).toBeLessThanOrEqual(previous + 1e-6)
+      previous = current
+    }
+    expect(previous).toBeLessThan(1e-6)
+  })
+
+  it('GRID-11 a touch on the hero leaves only the wave', () => {
+    const { section, furthest } = renderHero()
+    fireEvent.pointerDown(section, { pointerType: 'touch', clientX: 600, clientY: 300 })
+    fireEvent.pointerMove(section, { pointerType: 'touch', clientX: 610, clientY: 320 })
+    runFrames(1000)
+
+    expect(furthest()).toBeLessThan(1e-6)
   })
 })
